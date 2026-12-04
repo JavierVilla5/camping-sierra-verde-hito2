@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Monitores y guías de la temporada de verano (datos de prueba).
+    Codigo: clave que usa actividades.xml. Foto: recurso del proyecto.
+    Las listas (Correos, Idiomas, DiasDisponibles) van separadas por punto y coma.
+    DiasDisponibles: días de la semana en que el monitor puede trabajar (restricción de disponibilidad).
+-->
+<Monitores>
+    <Monitor Codigo="M01" Nombre="Ana" Apellidos="Torres Beltrán" Foto="Imagenes/monitor1.png"
+             Telefonos="600 111 201" Correos="ana.torres@campingsierraverde.example"
+             Idiomas="Español;Inglés" Formacion="Monitora de tiempo libre"
+             DiasDisponibles="Lunes;Martes;Miércoles;Viernes;Sábado;Domingo"/>
+    <Monitor Codigo="M02" Nombre="Iván" Apellidos="Cano Rubio" Foto="Imagenes/monitor2.png"
+             Telefonos="600 111 202;600 111 212" Correos="ivan.cano@campingsierraverde.example"
+             Idiomas="Español;Francés" Formacion="Guía de naturaleza"
+             DiasDisponibles="Viernes;Sábado;Domingo"/>
+    <Monitor Codigo="M03" Nombre="Sara" Apellidos="Benítez Mora" Foto="Imagenes/monitor3.png"
+             Telefonos="600 111 203" Correos="sara.benitez@campingsierraverde.example;sara.b@example.com"
+             Idiomas="Español;Inglés;Alemán" Formacion="Socorrista acuática y monitora de natación"
+             DiasDisponibles="Lunes;Martes;Miércoles;Jueves;Viernes"/>
+    <Monitor Codigo="M04" Nombre="Paula" Apellidos="Ledesma Ortiz" Foto="Imagenes/monitor4.png"
+             Telefonos="600 111 204" Correos="paula.ledesma@campingsierraverde.example"
+             Idiomas="Español;Inglés" Formacion="Técnica en actividades físico-deportivas"
+             DiasDisponibles="Lunes;Martes;Miércoles;Jueves"/>
+    <Monitor Codigo="M05" Nombre="Miguel Ángel" Apellidos="Soria Pérez" Foto="Imagenes/monitor5.png"
+             Telefonos="600 111 205" Correos="miguel.soria@campingsierraverde.example"
+             Idiomas="Español" Formacion="Técnico deportivo en tiro con arco"
+             DiasDisponibles="Miércoles;Jueves;Viernes;Sábado"/>
+</Monitores>

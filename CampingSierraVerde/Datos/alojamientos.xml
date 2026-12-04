@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Alojamientos de prueba: 8 parcelas y 5 bungalows (códigos del boceto 02 y 05: P02, P03, P07, P14, P15, B1, B2, B3, B5).
+    Estado: Libre, Ocupado, EnReparacion o PendienteLimpieza.
+    Tamanio en m². EstanciaMinima en noches (0 = sin mínimo).
+    Las listas (Equipamiento, Fotos) van separadas por punto y coma.
+    Los precios no están aquí: salen de tarifas.xml según la categoría y la temporada.
+-->
+<Alojamientos>
+    <Parcela Codigo="P01" Categoria="Pequeña" Estado="Ocupado" Tamanio="40" CapacidadMaxima="3"
+             Ubicacion="Cerca de los aseos" Agua="true" Luz="true" Desague="false" Setos="false" Sombra="true"/>
+    <Parcela Codigo="P02" Categoria="Mediana" Estado="Libre" Tamanio="60" CapacidadMaxima="4"
+             Ubicacion="Cerca de los aseos" Agua="true" Luz="true" Desague="false" Setos="true" Sombra="true"/>
+    <Parcela Codigo="P03" Categoria="Mediana" Estado="Libre" Tamanio="60" CapacidadMaxima="4"
+             Ubicacion="Junto a la piscina" Agua="true" Luz="true" Desague="false" Setos="true" Sombra="false"/>
+    <Parcela Codigo="P04" Categoria="Pequeña" Estado="Ocupado" Tamanio="40" CapacidadMaxima="3"
+             Ubicacion="Cerca de la entrada" Agua="false" Luz="true" Desague="false" Setos="false" Sombra="true"/>
+    <Parcela Codigo="P05" Categoria="Autocaravana" Estado="Ocupado" Tamanio="90" CapacidadMaxima="4"
+             Ubicacion="Cerca de la entrada" Agua="true" Luz="true" Desague="true" Setos="false" Sombra="false"/>
+    <Parcela Codigo="P07" Categoria="Deluxe" Estado="Libre" Tamanio="100" CapacidadMaxima="6"
+             Ubicacion="Cerca del bar-restaurante" Agua="true" Luz="true" Desague="true" Setos="true" Sombra="true"/>
+    <Parcela Codigo="P14" Categoria="Mediana" Estado="EnReparacion" Tamanio="60" CapacidadMaxima="4"
+             Ubicacion="Zona tranquila, lejos de la entrada" Agua="true" Luz="false" Desague="false" Setos="true" Sombra="true"
+             Observaciones="Toma de luz averiada desde ayer"/>
+    <Parcela Codigo="P15" Categoria="Deluxe" Estado="Libre" Tamanio="100" CapacidadMaxima="6"
+             Ubicacion="Junto a la piscina" Agua="true" Luz="true" Desague="true" Setos="true" Sombra="true"/>
+
+    <Bungalow Codigo="B1" Categoria="Bungalow 2 plazas" Estado="Libre" Tamanio="24" CapacidadMaxima="2" EstanciaMinima="2"
+              Ubicacion="Cerca de la piscina"
+              Equipamiento="Menaje completo;Microondas;Ropa de cama y toallas;Wifi"
+              Descripcion="Cabaña de madera para dos personas con un dormitorio, cocina americana y pequeña terraza."
+              Fotos="Imagenes/bungalow1.png;Imagenes/bungalow2.png;Imagenes/bungalow3.png"/>
+    <Bungalow Codigo="B2" Categoria="Bungalow 4 plazas" Estado="Libre" Tamanio="38" CapacidadMaxima="4" EstanciaMinima="2"
+              Ubicacion="Zona de sombra, junto al bosque"
+              Equipamiento="Menaje completo;Microondas;Ropa de cama y toallas;Wifi;Cuna bajo petición"
+              Descripcion="Cabaña de madera con dos dormitorios, salón con cocina y terraza con vistas al bosque."
+              Fotos="Imagenes/bungalow1.png;Imagenes/bungalow2.png;Imagenes/bungalow3.png"/>
+    <Bungalow Codigo="B3" Categoria="Bungalow 4 plazas" Estado="PendienteLimpieza" Tamanio="38" CapacidadMaxima="4" EstanciaMinima="2"
+              Ubicacion="Zona de sombra, junto al bosque"
+              Equipamiento="Menaje completo;Microondas;Ropa de cama y toallas;Wifi"
+              Descripcion="Cabaña de madera con dos dormitorios, salón con cocina y terraza."
+              Fotos="Imagenes/bungalow1.png;Imagenes/bungalow2.png"
+              Observaciones="Limpieza pendiente tras la salida de hoy"/>
+    <Bungalow Codigo="B4" Categoria="Bungalow 4 plazas" Estado="Ocupado" Tamanio="38" CapacidadMaxima="4" EstanciaMinima="2"
+              Ubicacion="Cerca del bar-restaurante"
+              Equipamiento="Menaje completo;Microondas;Ropa de cama y toallas;Wifi"
+              Descripcion="Cabaña de madera con dos dormitorios y salón con cocina, a pocos pasos del bar."
+              Fotos="Imagenes/bungalow2.png;Imagenes/bungalow3.png"/>
+    <Bungalow Codigo="B5" Categoria="Bungalow 6 plazas" Estado="Libre" Tamanio="55" CapacidadMaxima="6" EstanciaMinima="3"
+              Ubicacion="Zona tranquila, lejos de la entrada"
+              Equipamiento="Menaje completo;Microondas;Lavavajillas;Ropa de cama y toallas;Wifi;Cuna bajo petición"
+              Descripcion="Cabaña familiar de madera con tres dormitorios, salón comedor, cocina equipada y terraza cubierta."
+              Fotos="Imagenes/bungalow1.png;Imagenes/bungalow2.png;Imagenes/bungalow3.png"/>
+</Alojamientos>

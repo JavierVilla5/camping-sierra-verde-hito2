@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Tarifas por noche (euros) según la categoría del alojamiento y la temporada.
+    Temporadas (se calculan por fecha en el código): Alta = julio y agosto; Media = abril, mayo, junio y septiembre;
+    Baja = de octubre a marzo. Importes con punto decimal.
+-->
+<Tarifas>
+    <Tarifa Categoria="Pequeña" Temporada="Baja" PrecioNoche="18.00"/>
+    <Tarifa Categoria="Pequeña" Temporada="Media" PrecioNoche="22.00"/>
+    <Tarifa Categoria="Pequeña" Temporada="Alta" PrecioNoche="28.00"/>
+
+    <Tarifa Categoria="Mediana" Temporada="Baja" PrecioNoche="24.00"/>
+    <Tarifa Categoria="Mediana" Temporada="Media" PrecioNoche="30.00"/>
+    <Tarifa Categoria="Mediana" Temporada="Alta" PrecioNoche="38.00"/>
+
+    <Tarifa Categoria="Deluxe" Temporada="Baja" PrecioNoche="34.00"/>
+    <Tarifa Categoria="Deluxe" Temporada="Media" PrecioNoche="42.00"/>
+    <Tarifa Categoria="Deluxe" Temporada="Alta" PrecioNoche="52.00"/>
+
+    <Tarifa Categoria="Autocaravana" Temporada="Baja" PrecioNoche="28.00"/>
+    <Tarifa Categoria="Autocaravana" Temporada="Media" PrecioNoche="35.00"/>
+    <Tarifa Categoria="Autocaravana" Temporada="Alta" PrecioNoche="44.00"/>
+
+    <Tarifa Categoria="Bungalow 2 plazas" Temporada="Baja" PrecioNoche="55.00"/>
+    <Tarifa Categoria="Bungalow 2 plazas" Temporada="Media" PrecioNoche="70.00"/>
+    <Tarifa Categoria="Bungalow 2 plazas" Temporada="Alta" PrecioNoche="90.00"/>
+
+    <Tarifa Categoria="Bungalow 4 plazas" Temporada="Baja" PrecioNoche="80.00"/>
+    <Tarifa Categoria="Bungalow 4 plazas" Temporada="Media" PrecioNoche="100.00"/>
+    <Tarifa Categoria="Bungalow 4 plazas" Temporada="Alta" PrecioNoche="130.00"/>
+
+    <Tarifa Categoria="Bungalow 6 plazas" Temporada="Baja" PrecioNoche="105.00"/>
+    <Tarifa Categoria="Bungalow 6 plazas" Temporada="Media" PrecioNoche="130.00"/>
+    <Tarifa Categoria="Bungalow 6 plazas" Temporada="Alta" PrecioNoche="165.00"/>
+</Tarifas>

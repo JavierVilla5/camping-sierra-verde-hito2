@@ -1,0 +1,129 @@
+<Window x:Class="CampingSierraVerde.Ventanas.VentanaLogin"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controles="clr-namespace:CampingSierraVerde.Controles"
+        Title="Camping Sierra Verde · Acceso"
+        Width="900" Height="700" MinWidth="520" MinHeight="680"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource BrushCorporativo}"
+        PreviewKeyDown="Window_PreviewKeyDown">
+
+    <!--
+        BOCETO 01 (docs/bocetos/png/01_Login.png).
+        Figura/fondo: panel blanco sobre fondo azul corporativo. Iconos junto a los campos.
+        El error aparece junto a los campos, en rojo + icono + texto. Intro = Entrar.
+        Tecnicas: sesion 3 (eventos de teclado, TabIndex, feedback junto al campo).
+    -->
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="40"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="White" CornerRadius="4" Width="400"
+                VerticalAlignment="Center" HorizontalAlignment="Center" Padding="30,24">
+            <StackPanel>
+
+                <!-- Logotipo provisional (control de usuario reutilizable) -->
+                <controles:LogoCamping Width="80" Height="76" HorizontalAlignment="Center" Margin="0,0,0,8"
+                                       Foreground="{StaticResource BrushCorporativo}" Background="White"/>
+                <TextBlock Text="Camping Sierra Verde" FontSize="26" FontWeight="Bold"
+                           HorizontalAlignment="Center"
+                           Foreground="{StaticResource BrushCorporativo}"/>
+                <TextBlock Text="Acceso al sistema de gestión" HorizontalAlignment="Center" Margin="0,2,0,22"/>
+
+                <!-- Usuario -->
+                <Label Content="Usuario" Padding="3,0" Target="{Binding ElementName=txtUsuario}"
+                       ToolTip="Tu usuario: inicial del nombre + primer apellido"/>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="34"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="&#xE77B;" FontFamily="Segoe MDL2 Assets" FontSize="20"
+                               VerticalAlignment="Center" HorizontalAlignment="Center"
+                               Foreground="{StaticResource BrushCorporativo}"/>
+                    <TextBox x:Name="txtUsuario" Grid.Column="1" Height="32" TabIndex="1"
+                             ToolTip="Tu usuario: inicial del nombre + primer apellido (por ejemplo, lmartin). Pulsa Intro para pasar a la contraseña."
+                             KeyDown="txtUsuario_KeyDown" TextChanged="Campo_Cambiado"/>
+                </Grid>
+
+                <!-- Contrasena -->
+                <Label Content="Contraseña" Padding="3,0" Margin="0,12,0,0" Target="{Binding ElementName=passContrasena}"/>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="34"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="&#xE72E;" FontFamily="Segoe MDL2 Assets" FontSize="20"
+                               VerticalAlignment="Center" HorizontalAlignment="Center"
+                               Foreground="{StaticResource BrushCorporativo}"/>
+                    <!-- Los dos campos ocupan la misma celda: solo uno esta visible -->
+                    <PasswordBox x:Name="passContrasena" Grid.Column="1" Height="32" Margin="3" TabIndex="2"
+                                 PasswordChar="●" VerticalContentAlignment="Center"
+                                 ToolTip="Escribe tu contraseña. Pulsa Intro para entrar."
+                                 PasswordChanged="passContrasena_PasswordChanged"
+                                 KeyUp="Contrasena_KeyUp"
+                                 GotKeyboardFocus="Contrasena_GotFocus"
+                                 LostKeyboardFocus="Contrasena_LostFocus"/>
+                    <TextBox x:Name="txtContrasenaVisible" Grid.Column="1" Height="32" Visibility="Collapsed" TabIndex="2"
+                             ToolTip="Contraseña visible. Pulsa Intro para entrar."
+                             TextChanged="Campo_Cambiado"
+                             KeyUp="Contrasena_KeyUp"
+                             GotKeyboardFocus="Contrasena_GotFocus"
+                             LostKeyboardFocus="Contrasena_LostFocus"/>
+                </Grid>
+
+                <CheckBox x:Name="chkMostrar" Content="Mostrar contraseña" Margin="37,6,0,0" TabIndex="3"
+                          ToolTip="Muestra u oculta lo que escribes en la contraseña"
+                          Checked="chkMostrar_Cambiado" Unchecked="chkMostrar_Cambiado"/>
+
+                <!-- Error: rojo + icono + texto, junto a los campos (no solo en la barra de estado) -->
+                <StackPanel x:Name="pnlError" Orientation="Horizontal" Margin="3,12,0,0" Visibility="Collapsed">
+                    <TextBlock Text="&#xE7BA;" FontFamily="Segoe MDL2 Assets" FontSize="20"
+                               Foreground="{StaticResource BrushError}" VerticalAlignment="Top" Margin="0,1,8,0"/>
+                    <StackPanel>
+                        <TextBlock x:Name="lblErrorTitulo" FontWeight="Bold" TextWrapping="Wrap" MaxWidth="320"
+                                   Foreground="{StaticResource BrushError}"/>
+                        <TextBlock x:Name="lblErrorDetalle" FontSize="12" TextWrapping="Wrap" MaxWidth="320"
+                                   Foreground="{StaticResource BrushError}"/>
+                    </StackPanel>
+                </StackPanel>
+
+                <!-- Aviso de Bloq Mayus: amarillo + icono + texto (prevencion de errores) -->
+                <Border x:Name="pnlMayus" Visibility="Collapsed" Margin="3,10,0,0" Padding="8,4" CornerRadius="3"
+                        HorizontalAlignment="Left" Background="{StaticResource BrushAdvertencia}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="&#xE7BA;" FontFamily="Segoe MDL2 Assets" Margin="0,1,6,0" VerticalAlignment="Center"/>
+                        <TextBlock Text="Bloq Mayús está activado" FontSize="12"/>
+                    </StackPanel>
+                </Border>
+
+                <Button x:Name="btnEntrar" Style="{StaticResource BotonPrincipal}" IsDefault="True"
+                        Height="42" Margin="0,16,0,0" TabIndex="4"
+                        ToolTip="Entrar en la aplicación (Intro)"
+                        Click="btnEntrar_Click">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="&#xE768;" FontFamily="Segoe MDL2 Assets" FontSize="16" Margin="0,0,10,0"
+                                   VerticalAlignment="Center"/>
+                        <TextBlock Text="Entrar" FontSize="16" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+
+                <Grid Margin="0,12,0,0">
+                    <TextBlock VerticalAlignment="Center" HorizontalAlignment="Left">
+                        <Hyperlink x:Name="lnkOlvido" Click="lnkOlvido_Click"
+                                   ToolTip="Qué hacer si no recuerdas tu contraseña">¿Has olvidado la contraseña?</Hyperlink>
+                    </TextBlock>
+                    <Button x:Name="btnAyuda" Content="?" Width="30" Height="30" MinHeight="0" Padding="0"
+                            HorizontalAlignment="Right" FontWeight="Bold" TabIndex="6"
+                            ToolTip="Ayuda de esta pantalla (F1)" Click="btnAyuda_Click"/>
+                </Grid>
+            </StackPanel>
+        </Border>
+
+        <TextBlock Grid.Row="1" Text="Prototipo v0.2 · Pulsa F1 para obtener ayuda · Intro = Entrar"
+                   Foreground="{StaticResource BrushTextoSobreOscuro}" FontSize="12"
+                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+    </Grid>
+</Window>

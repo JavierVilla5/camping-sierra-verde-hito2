@@ -1,0 +1,411 @@
+<Page x:Class="CampingSierraVerde.Paginas.PaginaAlojamientos"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:ctl="clr-namespace:CampingSierraVerde.Controles"
+      Title="Alojamientos" Loaded="Page_Loaded">
+
+    <!--
+        ALOJAMIENTOS (boceto 04, sin plano). Requisitos: RF-08 (listado con búsqueda y filtros),
+        RF-09 (parcelas), RF-10 (bungalows), RF-12 (estado) y RF-11 en consulta (tarifas por temporada).
+        Misma estructura que Monitores y Actividades: lista a la izquierda con Añadir, Editar y Eliminar,
+        ficha a la derecha de solo lectura hasta pulsar Añadir o Editar. El estado se puede cambiar
+        directamente (tarea muy frecuente en recepción). El estado se muestra siempre con color, icono y
+        texto (RNF-05).
+    -->
+    <Page.Resources>
+        <Style x:Key="IconoBoton" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Segoe MDL2 Assets"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="Margin" Value="0,0,8,0"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+        <Style x:Key="EtiquetaCampo" TargetType="TextBlock">
+            <Setter Property="Margin" Value="3,6,3,0"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+        <Style x:Key="ErrorCampo" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{StaticResource BrushError}"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Margin" Value="3,0,3,2"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="Visibility" Value="Collapsed"/>
+        </Style>
+        <Style x:Key="CeldaCentrada" TargetType="TextBlock">
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="2,0"/>
+        </Style>
+        <Style x:Key="Casilla" TargetType="CheckBox">
+            <Setter Property="Margin" Value="3,4,14,4"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+        <!-- Selector Parcelas | Bungalows: mismo aspecto que el menú lateral -->
+        <Style x:Key="OpcionTipo" TargetType="RadioButton" BasedOn="{StaticResource BotonMenu}">
+            <Setter Property="Margin" Value="3,3,0,3"/>
+            <Setter Property="MinWidth" Value="110"/>
+        </Style>
+    </Page.Resources>
+
+    <Grid Margin="8">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="50*" MinWidth="380"/>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="50*" MinWidth="420"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- ================= MAESTRO: listado ================= -->
+        <Grid x:Name="pnlLista" Grid.Column="0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Tipo y búsqueda -->
+            <Grid Grid.Row="0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0" Orientation="Horizontal">
+                    <RadioButton x:Name="rbParcelas" Style="{StaticResource OpcionTipo}" GroupName="TipoAlojamiento"
+                                 IsChecked="True" Checked="Tipo_Checked" ToolTip="Ver las parcelas">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE80F;" FontFamily="Segoe MDL2 Assets" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                            <TextBlock Text="Parcelas"/>
+                        </StackPanel>
+                    </RadioButton>
+                    <RadioButton x:Name="rbBungalows" Style="{StaticResource OpcionTipo}" GroupName="TipoAlojamiento"
+                                 Checked="Tipo_Checked" ToolTip="Ver los bungalows">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE707;" FontFamily="Segoe MDL2 Assets" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                            <TextBlock Text="Bungalows"/>
+                        </StackPanel>
+                    </RadioButton>
+                </StackPanel>
+                <Grid Grid.Column="1" Margin="8,0,0,0">
+                    <TextBox x:Name="txtBuscar" Padding="26,3,3,3" VerticalAlignment="Center"
+                             ToolTip="Escribe parte del código, la categoría o la ubicación"
+                             TextChanged="Filtro_Cambiado"/>
+                    <TextBlock Text="&#xE721;" FontFamily="Segoe MDL2 Assets" Margin="12,0,0,0"
+                               VerticalAlignment="Center" IsHitTestVisible="False" Foreground="Gray"/>
+                    <TextBlock x:Name="lblBuscarPista" Text="Buscar…" Margin="32,0,0,0"
+                               VerticalAlignment="Center" IsHitTestVisible="False" Foreground="Gray"/>
+                </Grid>
+            </Grid>
+
+            <!-- Filtros (RF-08) -->
+            <WrapPanel Grid.Row="1" Margin="0,2,0,0">
+                <TextBlock Text="Capacidad:" VerticalAlignment="Center" Margin="3,0,2,0"/>
+                <ComboBox x:Name="cbCapacidad" MinWidth="110" Margin="3" VerticalContentAlignment="Center"
+                          ToolTip="Mostrar solo los alojamientos donde caben al menos estas personas"
+                          SelectionChanged="Filtro_Cambiado"/>
+                <TextBlock Text="Estado:" VerticalAlignment="Center" Margin="8,0,2,0"/>
+                <ComboBox x:Name="cbEstado" MinWidth="150" Margin="3" VerticalContentAlignment="Center"
+                          ToolTip="Mostrar solo los alojamientos en este estado" SelectionChanged="Filtro_Cambiado"/>
+            </WrapPanel>
+
+            <!-- Acciones junto a la lista, en el mismo orden que en las demás secciones -->
+            <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,2,0,0">
+                <Button x:Name="btnAnadir" Click="btnAnadir_Click">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="&#xE710;" Style="{StaticResource IconoBoton}"/>
+                        <TextBlock x:Name="lblAnadir" Text="Añadir"/>
+                    </StackPanel>
+                </Button>
+                <Button x:Name="btnEditar" Click="btnEditar_Click" ToolTip="Modificar el alojamiento seleccionado">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="&#xE70F;" Style="{StaticResource IconoBoton}"/>
+                        <TextBlock Text="Editar"/>
+                    </StackPanel>
+                </Button>
+                <Button x:Name="btnEliminar" Style="{StaticResource BotonPeligro}" Click="btnEliminar_Click"
+                        ToolTip="Eliminar el alojamiento seleccionado (pide confirmación)">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="&#xE74D;" Style="{StaticResource IconoBoton}"/>
+                        <TextBlock Text="Eliminar"/>
+                    </StackPanel>
+                </Button>
+            </StackPanel>
+
+            <DataGrid x:Name="dgAlojamientos" Grid.Row="3" Margin="3,6,3,3"
+                      AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single"
+                      CanUserAddRows="False" CanUserDeleteRows="False" HeadersVisibility="Column"
+                      AlternationCount="2" AlternatingRowBackground="#F4F6F9" RowHeight="32"
+                      GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#E0E0E0"
+                      ToolTip="Selecciona un alojamiento para ver su ficha; doble clic para editarlo"
+                      SelectionChanged="dgAlojamientos_SelectionChanged" MouseDoubleClick="dgAlojamientos_MouseDoubleClick">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Código" Binding="{Binding Codigo}" Width="55" ElementStyle="{StaticResource CeldaCentrada}"/>
+                    <DataGridTextColumn Header="Categoría" Binding="{Binding Categoria}" Width="*" ElementStyle="{StaticResource CeldaCentrada}"/>
+                    <DataGridTextColumn Header="Cap." Binding="{Binding Capacidad}" Width="40" ElementStyle="{StaticResource CeldaCentrada}"/>
+                    <DataGridTextColumn Header="m²" Binding="{Binding Tamanio}" Width="40" ElementStyle="{StaticResource CeldaCentrada}"/>
+                    <DataGridTextColumn Header="€/noche" Binding="{Binding PrecioTexto}" Width="65" SortMemberPath="Precio"
+                                        ElementStyle="{StaticResource CeldaCentrada}"/>
+                    <!-- Estado: color + icono + texto (RNF-05), con el código de colores de Estilos.xaml -->
+                    <DataGridTemplateColumn Header="Estado" Width="150" SortMemberPath="EstadoTexto">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Border x:Name="fondo" CornerRadius="3" Padding="6,2" Margin="2" HorizontalAlignment="Left"
+                                        Background="{StaticResource BrushLibre}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock x:Name="icono" Text="&#xE73E;" FontFamily="Segoe MDL2 Assets" FontSize="12"
+                                                   Foreground="White" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                                        <TextBlock x:Name="texto" Text="{Binding EstadoTexto}" Foreground="White"
+                                                   FontSize="12" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </Border>
+                                <DataTemplate.Triggers>
+                                    <DataTrigger Binding="{Binding Estado}" Value="Ocupado">
+                                        <Setter TargetName="fondo" Property="Background" Value="{StaticResource BrushOcupado}"/>
+                                        <Setter TargetName="icono" Property="Text" Value="&#xE77B;"/>
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding Estado}" Value="EnReparacion">
+                                        <Setter TargetName="fondo" Property="Background" Value="{StaticResource BrushReparacion}"/>
+                                        <Setter TargetName="icono" Property="Text" Value="&#xE90F;"/>
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding Estado}" Value="PendienteLimpieza">
+                                        <Setter TargetName="fondo" Property="Background" Value="{StaticResource BrushAdvertencia}"/>
+                                        <Setter TargetName="icono" Property="Text" Value="&#xE823;"/>
+                                        <Setter TargetName="icono" Property="Foreground" Value="Black"/>
+                                        <Setter TargetName="texto" Property="Foreground" Value="Black"/>
+                                    </DataTrigger>
+                                </DataTemplate.Triggers>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+
+            <TextBlock x:Name="lblRecuento" Grid.Row="4" Margin="3,2" Foreground="#555" TextWrapping="Wrap"/>
+        </Grid>
+
+        <GridSplitter Grid.Column="1" Width="6" HorizontalAlignment="Stretch" Background="Transparent"
+                      ToolTip="Arrastra para cambiar el ancho de la lista y de la ficha"/>
+
+        <!-- ================= DETALLE: ficha ================= -->
+        <GroupBox Grid.Column="2" Margin="3,0,0,0">
+            <GroupBox.Header>
+                <TextBlock x:Name="lblTituloFicha" Text="Ficha del alojamiento" Style="{StaticResource Titulo}"
+                           FontSize="17" Margin="2,0"/>
+            </GroupBox.Header>
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock x:Name="lblSinSeleccion" Grid.Row="0" Visibility="Collapsed" TextWrapping="Wrap"
+                           HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="#555"
+                           Text="No hay ningún alojamiento seleccionado. Elige uno de la lista o pulsa «Añadir»."/>
+
+                <ScrollViewer x:Name="svFicha" Grid.Row="0" VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="4">
+                        <!-- Estado: se cambia directamente, sin pasar a edición (RF-12) -->
+                        <Border x:Name="pnlEstado" CornerRadius="4" Padding="8,6" Margin="3,0,3,6"
+                                Background="{StaticResource BrushInformacion}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="Estado:" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                <ComboBox x:Name="cbEstadoFicha" Grid.Column="1" MaxWidth="260" HorizontalAlignment="Left"
+                                          MinWidth="200" VerticalContentAlignment="Center"
+                                          ToolTip="Cambia el estado al momento: libre, ocupado, en reparación o pendiente de limpieza"
+                                          SelectionChanged="cbEstadoFicha_SelectionChanged"/>
+                            </Grid>
+                        </Border>
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Código *" Style="{StaticResource EtiquetaCampo}"/>
+                                <TextBox x:Name="txtCodigo" MaxLength="4" ToolTip="Parcelas: P y dos cifras (P16). Bungalows: B y un número (B6). Sin repetir" CharacterCasing="Upper" TextChanged="Campo_Cambiado"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Grid.ColumnSpan="2">
+                                <TextBlock Text="Categoría *" Style="{StaticResource EtiquetaCampo}"/>
+                                <ComboBox x:Name="cbCategoria" Margin="3" VerticalContentAlignment="Center"
+                                          ToolTip="La categoría decide el precio por noche (tarifas por temporada)"
+                                          SelectionChanged="Campo_Cambiado"/>
+                            </StackPanel>
+                        </Grid>
+                        <TextBlock x:Name="errCodigo" Style="{StaticResource ErrorCampo}"/>
+                        <TextBlock x:Name="errCategoria" Style="{StaticResource ErrorCampo}"/>
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Tamaño (m²) *" Style="{StaticResource EtiquetaCampo}"/>
+                                <ctl:SelectorNumerico x:Name="numTamanio" Ayuda="Superficie en metros cuadrados" Minimo="10" Maximo="300" Width="100"
+                                                      HorizontalAlignment="Left" ValorCambiado="Numero_Cambiado"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1">
+                                <TextBlock Text="Capacidad máx. *" Style="{StaticResource EtiquetaCampo}"/>
+                                <ctl:SelectorNumerico x:Name="numCapacidad" Ayuda="Número máximo de personas que caben" Minimo="1" Maximo="12" Width="100"
+                                                      HorizontalAlignment="Left" ValorCambiado="Numero_Cambiado"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Estancia mínima" Style="{StaticResource EtiquetaCampo}"/>
+                                <ctl:SelectorNumerico x:Name="numEstancia" Ayuda="Noches mínimas que hay que reservar; 0 si no hay mínimo" Minimo="0" Maximo="30" Width="100"
+                                                      HorizontalAlignment="Left" ValorCambiado="Numero_Cambiado"/>
+                            </StackPanel>
+                        </Grid>
+                        <TextBlock x:Name="errCapacidad" Style="{StaticResource ErrorCampo}"/>
+                        <TextBlock Margin="3,0" FontSize="12" Foreground="#555"
+                                   Text="Estancia mínima en noches; 0 si no hay mínimo."/>
+
+                        <TextBlock Text="Ubicación en el camping" Style="{StaticResource EtiquetaCampo}"/>
+                        <ComboBox x:Name="cbUbicacion" IsEditable="True" Margin="3" VerticalContentAlignment="Center"
+                                  ToolTip="Dónde está: cerca de los aseos, de la piscina, de la entrada…"/>
+
+                        <!-- Parcela: servicios (RF-09) -->
+                        <StackPanel x:Name="pnlParcela">
+                            <TextBlock Text="Servicios" Style="{StaticResource EtiquetaCampo}" Margin="3,10,3,0"/>
+                            <WrapPanel ToolTip="Servicios con los que cuenta la parcela">
+                                <CheckBox x:Name="chkAgua" Content="Agua" ToolTip="Toma de agua en la parcela" Style="{StaticResource Casilla}" Click="Campo_Cambiado"/>
+                                <CheckBox x:Name="chkLuz" Content="Luz" ToolTip="Toma de luz en la parcela" Style="{StaticResource Casilla}" Click="Campo_Cambiado"/>
+                                <CheckBox x:Name="chkDesague" Content="Desagüe" ToolTip="Desagüe para caravanas y autocaravanas" Style="{StaticResource Casilla}" Click="Campo_Cambiado"/>
+                                <CheckBox x:Name="chkSetos" Content="Setos" ToolTip="Setos que separan la parcela de las vecinas" Style="{StaticResource Casilla}" Click="Campo_Cambiado"/>
+                                <CheckBox x:Name="chkSombra" Content="Sombra" ToolTip="Árboles o toldo que dan sombra" Style="{StaticResource Casilla}" Click="Campo_Cambiado"/>
+                            </WrapPanel>
+                        </StackPanel>
+
+                        <!-- Bungalow: galería, equipamiento y descripción (RF-10) -->
+                        <StackPanel x:Name="pnlBungalow">
+                            <TextBlock Text="Fotos" Style="{StaticResource EtiquetaCampo}" Margin="3,10,3,0"/>
+                            <Grid Margin="3">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid Grid.Column="0" Width="220" Height="140">
+                                    <Border BorderBrush="{StaticResource BrushCorporativo}" BorderThickness="1"
+                                            Background="{StaticResource BrushFondoMenu}">
+                                        <Grid>
+                                            <TextBlock Text="&#xEB9F;" FontFamily="Segoe MDL2 Assets" FontSize="40" Foreground="Gray"
+                                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            <Image x:Name="imgFoto" Stretch="UniformToFill"/>
+                                        </Grid>
+                                    </Border>
+                                    <Button x:Name="btnFotoAnterior" HorizontalAlignment="Left" VerticalAlignment="Center"
+                                            MinHeight="0" Padding="4" Margin="4" Click="btnFotoAnterior_Click" ToolTip="Foto anterior">
+                                        <TextBlock Text="&#xE76B;" FontFamily="Segoe MDL2 Assets"/>
+                                    </Button>
+                                    <Button x:Name="btnFotoSiguiente" HorizontalAlignment="Right" VerticalAlignment="Center"
+                                            MinHeight="0" Padding="4" Margin="4" Click="btnFotoSiguiente_Click" ToolTip="Foto siguiente">
+                                        <TextBlock Text="&#xE76C;" FontFamily="Segoe MDL2 Assets"/>
+                                    </Button>
+                                </Grid>
+                                <StackPanel Grid.Column="1" Margin="8,0,0,0">
+                                    <!-- Miniaturas: reconocer la foto en lugar de recordarla -->
+                                    <ListBox x:Name="lstMiniaturas" MinHeight="48" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                             ToolTip="Pulsa una miniatura para verla en grande"
+                                             SelectionChanged="lstMiniaturas_SelectionChanged">
+                                        <ListBox.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <WrapPanel/>
+                                            </ItemsPanelTemplate>
+                                        </ListBox.ItemsPanel>
+                                        <ListBox.ItemTemplate>
+                                            <DataTemplate>
+                                                <Image Source="{Binding}" Width="56" Height="38" Stretch="UniformToFill"/>
+                                            </DataTemplate>
+                                        </ListBox.ItemTemplate>
+                                    </ListBox>
+                                    <TextBlock x:Name="lblFotos" FontSize="12" Foreground="#555" Margin="0,2"/>
+                                    <StackPanel x:Name="pnlBotonesFotos" Orientation="Horizontal">
+                                        <Button x:Name="btnAnadirFoto" Click="btnAnadirFoto_Click" Padding="8,2"
+                                                ToolTip="Añadir una foto a la galería (JPG, PNG, GIF o BMP)">
+                                            <StackPanel Orientation="Horizontal">
+                                                <TextBlock Text="&#xE722;" Style="{StaticResource IconoBoton}" FontSize="12" Margin="0,0,4,0"/>
+                                                <TextBlock Text="Añadir foto"/>
+                                            </StackPanel>
+                                        </Button>
+                                        <Button x:Name="btnQuitarFoto" Click="btnQuitarFoto_Click" Padding="8,2"
+                                                ToolTip="Quitar de la galería la foto que se está viendo">
+                                            <StackPanel Orientation="Horizontal">
+                                                <TextBlock Text="&#xE738;" Style="{StaticResource IconoBoton}" FontSize="12" Margin="0,0,4,0"/>
+                                                <TextBlock Text="Quitar"/>
+                                            </StackPanel>
+                                        </Button>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Grid>
+
+                            <TextBlock Text="Equipamiento" Style="{StaticResource EtiquetaCampo}" Margin="3,8,3,0"/>
+                            <!-- Dos columnas alineadas (similitud y proximidad) -->
+                            <UniformGrid x:Name="pnlEquipamiento" Columns="2" Margin="0,2,0,0"
+                                         ToolTip="Marca lo que incluye el bungalow"/>
+
+                            <TextBlock Text="Descripción" Style="{StaticResource EtiquetaCampo}"/>
+                            <TextBox x:Name="txtDescripcion" MinHeight="48" TextWrapping="Wrap" AcceptsReturn="True"
+                                     VerticalContentAlignment="Top" MaxLength="300"
+                                     ToolTip="Breve descripción para informar a los clientes"/>
+                        </StackPanel>
+
+                        <TextBlock Text="Observaciones" Style="{StaticResource EtiquetaCampo}"/>
+                        <TextBox x:Name="txtObservaciones" MaxLength="150"
+                                 ToolTip="Notas internas, por ejemplo una avería; se muestran en los avisos del Inicio"/>
+
+                        <!-- Tarifas por temporada de su categoría (consulta, RF-11) -->
+                        <TextBlock Text="Tarifas por temporada" Style="{StaticResource EtiquetaCampo}" Margin="3,10,3,0"/>
+                        <DataGrid x:Name="dgTarifas" Margin="3" AutoGenerateColumns="False" IsReadOnly="True"
+                                  HeadersVisibility="Column" CanUserSortColumns="False" GridLinesVisibility="Horizontal"
+                                  HorizontalGridLinesBrush="#E0E0E0" IsHitTestVisible="False" Focusable="False"
+                                  KeyboardNavigation.TabNavigation="None"
+                                  ToolTip="Precio por noche según la temporada, para la categoría de este alojamiento">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Temporada" Binding="{Binding Temporada}" Width="*"/>
+                                <DataGridTextColumn Header="Fechas" Binding="{Binding Fechas}" Width="1.5*"/>
+                                <DataGridTextColumn Header="€/noche" Binding="{Binding Precio}" Width="*"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </StackPanel>
+                </ScrollViewer>
+
+                <Grid Grid.Row="1" Margin="0,8,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <Button x:Name="btnReservar" Grid.Column="0" Style="{StaticResource BotonPrincipal}"
+                            Click="btnReservar_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE710;" Style="{StaticResource IconoBoton}"/>
+                            <TextBlock x:Name="lblReservar" Text="Reservar"/>
+                        </StackPanel>
+                    </Button>
+                    <TextBlock x:Name="lblModo" Grid.Column="1" VerticalAlignment="Center" Margin="6,0"
+                               TextWrapping="Wrap" Foreground="#555"/>
+                    <Button x:Name="btnCancelar" Grid.Column="2" Click="btnCancelar_Click" MinWidth="110"
+                            ToolTip="Descartar los cambios de la ficha">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE711;" Style="{StaticResource IconoBoton}"/>
+                            <TextBlock Text="Cancelar"/>
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="btnGuardar" Grid.Column="3" Style="{StaticResource BotonPrincipal}"
+                            Click="btnGuardar_Click" MinWidth="120"
+                            ToolTip="Guardar el alojamiento (se activa cuando todos los campos son correctos)">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE74E;" Style="{StaticResource IconoBoton}"/>
+                            <TextBlock Text="Guardar"/>
+                        </StackPanel>
+                    </Button>
+                </Grid>
+            </Grid>
+        </GroupBox>
+    </Grid>
+</Page>

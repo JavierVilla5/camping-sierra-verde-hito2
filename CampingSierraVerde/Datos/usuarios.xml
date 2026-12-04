@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Usuarios de prueba (personas encargadas de la gestión del camping).
+    UltimoAcceso: dd/MM/yyyy HH:mm. La foto es una ruta relativa a un recurso del proyecto.
+    Contraseña de prueba de todos: ipo1 (cambiarla aquí si se decide otra).
+-->
+<Usuarios>
+    <Usuario Login="lmartin" Contrasena="ipo1" Nombre="Laura" Apellidos="Martín Ruiz"
+             Foto="Imagenes/avatar1.png" UltimoAcceso="19/10/2026 18:42"/>
+    <Usuario Login="cortega" Contrasena="ipo1" Nombre="Carlos" Apellidos="Ortega Sanz"
+             Foto="Imagenes/avatar2.png" UltimoAcceso="23/11/2026 20:15"/>
+</Usuarios>

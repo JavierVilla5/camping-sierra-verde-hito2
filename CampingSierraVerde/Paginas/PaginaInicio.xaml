@@ -1,0 +1,191 @@
+<Page x:Class="CampingSierraVerde.Paginas.PaginaInicio"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:ctl="clr-namespace:CampingSierraVerde.Controles"
+      Title="Inicio" Loaded="Page_Loaded">
+
+    <!--
+        INICIO / PANEL PRINCIPAL (boceto 02). Requisito: RF-07 (resumen del día y avisos pendientes).
+        Saludo y fecha, cuatro tarjetas de resumen iguales, próximas llegadas de hoy, avisos con un
+        icono distinto según su tipo y acciones rápidas, con «Nueva reserva» destacada en verde
+        (efecto Von Restorff: la tarea más frecuente es la que más llama la atención).
+    -->
+    <Page.Resources>
+        <Style x:Key="IconoBoton" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Segoe MDL2 Assets"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="Margin" Value="0,0,8,0"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+        <Style x:Key="Subtitulo" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{StaticResource BrushCorporativo}"/>
+            <Setter Property="Margin" Value="4,10,4,4"/>
+        </Style>
+        <Style x:Key="CeldaCentrada" TargetType="TextBlock">
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="2,0"/>
+        </Style>
+        <Style x:Key="BotonAccion" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="MinWidth" Value="170"/>
+            <Setter Property="MinHeight" Value="38"/>
+            <Setter Property="Margin" Value="4"/>
+        </Style>
+    </Page.Resources>
+
+    <!-- Sin desplazamiento general: la tabla y los avisos se adaptan al alto disponible y las
+         acciones rápidas quedan siempre a la vista (RNF-07) -->
+    <Grid Margin="8,0,8,8">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*" MinHeight="150"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Saludo y fecha -->
+            <TextBlock x:Name="lblSaludo" Grid.Row="0" Style="{StaticResource Titulo}" FontSize="24"/>
+            <TextBlock x:Name="lblFecha" Grid.Row="1" Margin="4,0,4,6" Foreground="#444"/>
+
+            <!-- Tarjetas de resumen: mismo tamaño y estilo -->
+            <UniformGrid Grid.Row="2" Rows="1" Columns="4">
+                <ctl:TarjetaResumen x:Name="tarLlegadas" Titulo="Llegadas hoy" Icono="&#xE8AD;"
+                                    ToolTip="Reservas con entrada hoy (sin contar las canceladas)"/>
+                <ctl:TarjetaResumen x:Name="tarSalidas" Titulo="Salidas hoy" Icono="&#xE89F;"
+                                    ToolTip="Reservas con salida hoy (sin contar las canceladas)"/>
+                <ctl:TarjetaResumen x:Name="tarOcupacion" Titulo="Ocupación esta noche" Icono="&#xE80F;"
+                                    ToolTip="Alojamientos con una reserva que incluye la noche de hoy, respecto al total"/>
+                <ctl:TarjetaResumen x:Name="tarActividades" Titulo="Actividades hoy" Icono="&#xE726;"
+                                    ToolTip="Actividades programadas para el día de la semana de hoy"/>
+            </UniformGrid>
+
+            <!-- Próximas llegadas y avisos -->
+            <Grid Grid.Row="3">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="58*"/>
+                    <ColumnDefinition Width="42*"/>
+                </Grid.ColumnDefinitions>
+
+                <Grid Grid.Column="0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <TextBlock x:Name="lblTituloLlegadas" Grid.Row="0" Text="Próximas llegadas"
+                               Style="{StaticResource Subtitulo}"/>
+                    <DataGrid x:Name="dgLlegadas" Grid.Row="1" Margin="4"
+                              AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single"
+                              CanUserAddRows="False" CanUserDeleteRows="False" HeadersVisibility="Column"
+                              AlternationCount="2" AlternatingRowBackground="#F4F6F9" RowHeight="28"
+                              GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#E0E0E0"
+                              ToolTip="Llegadas previstas para hoy, por hora. Selecciona una para registrar su llegada"
+                              SelectionChanged="dgLlegadas_SelectionChanged"
+                              MouseDoubleClick="dgLlegadas_MouseDoubleClick">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Hora" Binding="{Binding HoraLlegada}" Width="60"
+                                                ElementStyle="{StaticResource CeldaCentrada}"/>
+                            <DataGridTextColumn Header="Cliente" Binding="{Binding Titular}" Width="2*"
+                                                ElementStyle="{StaticResource CeldaCentrada}"/>
+                            <DataGridTextColumn Header="Alojamiento" Binding="{Binding AlojamientoNombre}" Width="1.4*"
+                                                ElementStyle="{StaticResource CeldaCentrada}"/>
+                            <DataGridTextColumn Header="Pers." Binding="{Binding Ocupantes}" Width="50"
+                                                ElementStyle="{StaticResource CeldaCentrada}"/>
+                            <DataGridTextColumn Header="Estado" Binding="{Binding EstadoTexto}" Width="1.4*"
+                                                ElementStyle="{StaticResource CeldaCentrada}"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,2,0,0">
+                        <Button x:Name="btnRegistrarLlegada" Click="btnRegistrarLlegada_Click"
+                                ToolTip="Registrar que el cliente seleccionado ha llegado (check-in): la reserva pasa a «En curso» y el alojamiento a «Ocupado»">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE73E;" Style="{StaticResource IconoBoton}"/>
+                                <TextBlock Text="Registrar llegada"/>
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="btnVerReserva" Click="btnVerReserva_Click"
+                                ToolTip="Abrir la ficha de la reserva seleccionada (también con doble clic en la fila)">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE7B3;" Style="{StaticResource IconoBoton}"/>
+                                <TextBlock Text="Ver reserva"/>
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+
+                <Grid Grid.Column="1" Margin="10,0,0,0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <TextBlock x:Name="lblTituloAvisos" Grid.Row="0" Text="Avisos" Style="{StaticResource Subtitulo}"/>
+                    <Border Grid.Row="1" BorderBrush="{StaticResource BrushCorporativo}" BorderThickness="1"
+                            CornerRadius="4" Margin="4" Background="White">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                            <ItemsControl x:Name="icAvisos" Margin="8,4">
+                                <ItemsControl.ItemTemplate>
+                                    <!-- Cada tipo de aviso tiene su icono y su color; el texto siempre lo explica (RNF-05) -->
+                                    <DataTemplate>
+                                        <Grid Margin="0,6" ToolTip="{Binding Ayuda}">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+                                            <Border Width="30" Height="30" CornerRadius="15" Background="{Binding Fondo}"
+                                                    VerticalAlignment="Top" Margin="0,2,10,0">
+                                                <TextBlock Text="{Binding Icono}" FontFamily="Segoe MDL2 Assets" FontSize="15"
+                                                           Foreground="{Binding ColorIcono}"
+                                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            </Border>
+                                            <StackPanel Grid.Column="1">
+                                                <TextBlock Text="{Binding Titulo}" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                                                <TextBlock Text="{Binding Detalle}" FontSize="12" Foreground="#555" TextWrapping="Wrap"/>
+                                            </StackPanel>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
+                    </Border>
+                </Grid>
+            </Grid>
+
+            <!-- Acciones rápidas: la más frecuente, en verde -->
+            <StackPanel Grid.Row="4">
+                <TextBlock Text="Acciones rápidas" Style="{StaticResource Subtitulo}"/>
+                <WrapPanel>
+                    <Button x:Name="btnNuevaReserva" Style="{StaticResource BotonPrincipal}" MinWidth="170" MinHeight="38"
+                            Margin="4" Click="btnNuevaReserva_Click"
+                            ToolTip="Abrir el formulario de nueva reserva">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE710;" Style="{StaticResource IconoBoton}"/>
+                            <TextBlock Text="Nueva reserva"/>
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="btnAlojamientos" Style="{StaticResource BotonAccion}" Click="btnAlojamientos_Click"
+                            ToolTip="Ver el listado de parcelas y bungalows y su estado (Ctrl+2)">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE707;" Style="{StaticResource IconoBoton}"/>
+                            <TextBlock Text="Ver alojamientos"/>
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="btnNuevaActividad" Style="{StaticResource BotonAccion}" Click="btnNuevaActividad_Click"
+                            ToolTip="Ir a Actividades con una ficha nueva preparada">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE710;" Style="{StaticResource IconoBoton}"/>
+                            <TextBlock Text="Nueva actividad"/>
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="btnAltaMonitor" Style="{StaticResource BotonAccion}" Click="btnAltaMonitor_Click"
+                            ToolTip="Ir a Monitores con una ficha nueva preparada">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE710;" Style="{StaticResource IconoBoton}"/>
+                            <TextBlock Text="Alta de monitor"/>
+                        </StackPanel>
+                    </Button>
+                </WrapPanel>
+            </StackPanel>
+    </Grid>
+</Page>

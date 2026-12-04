@@ -1,0 +1,290 @@
+<Page x:Class="CampingSierraVerde.Paginas.PaginaMonitores"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Monitores" Loaded="Page_Loaded">
+
+    <!--
+        MONITORES (boceto 07). Requisitos: RF-22 a RF-25.
+        Maestro-detalle (sesión 5): a la izquierda la lista con búsqueda y filtro por idioma y las
+        acciones Añadir, Editar y Eliminar junto a ella; a la derecha la ficha del monitor.
+        La ficha es de solo lectura hasta pulsar Añadir o Editar; mientras se edita, la lista se
+        bloquea para no perder los cambios, y Guardar solo se activa cuando el formulario es válido.
+    -->
+    <Page.Resources>
+        <!-- Icono de los botones (glifo de Segoe MDL2 Assets, como en la ventana principal) -->
+        <Style x:Key="IconoBoton" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Segoe MDL2 Assets"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="Margin" Value="0,0,8,0"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+        <!-- Etiqueta de un campo de la ficha -->
+        <Style x:Key="EtiquetaCampo" TargetType="TextBlock">
+            <Setter Property="Margin" Value="3,6,3,0"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+        <!-- Mensaje de error junto al campo: rojo + icono + texto (RNF-05) -->
+        <Style x:Key="ErrorCampo" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{StaticResource BrushError}"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Margin" Value="3,0,3,2"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="Visibility" Value="Collapsed"/>
+        </Style>
+        <Style x:Key="CasillaDia" TargetType="CheckBox">
+            <Setter Property="Margin" Value="3,4,14,4"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+        <Style x:Key="CeldaCentrada" TargetType="TextBlock">
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="2,0"/>
+        </Style>
+    </Page.Resources>
+
+    <Grid Margin="8">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="42*" MinWidth="330"/>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="58*" MinWidth="420"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- ================= MAESTRO: lista de monitores ================= -->
+        <Grid x:Name="pnlLista" Grid.Column="0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Búsqueda y filtro (RF-24) -->
+            <Grid Grid.Row="0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <Grid Grid.Column="0">
+                    <TextBox x:Name="txtBuscar" Padding="26,3,3,3"
+                             ToolTip="Escribe parte del nombre o de los apellidos para filtrar la lista"
+                             TextChanged="txtBuscar_TextChanged"/>
+                    <TextBlock Text="&#xE721;" FontFamily="Segoe MDL2 Assets" Margin="12,0,0,0"
+                               VerticalAlignment="Center" IsHitTestVisible="False" Foreground="Gray"/>
+                    <TextBlock x:Name="lblBuscarPista" Text="Buscar monitor…" Margin="32,0,0,0"
+                               VerticalAlignment="Center" IsHitTestVisible="False" Foreground="Gray"/>
+                </Grid>
+                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                    <TextBlock Text="Idioma:" VerticalAlignment="Center" Margin="8,0,2,0"/>
+                    <ComboBox x:Name="cbIdioma" MinWidth="110" Margin="3" VerticalContentAlignment="Center"
+                              ToolTip="Mostrar solo los monitores que hablan este idioma"
+                              SelectionChanged="cbIdioma_SelectionChanged"/>
+                </StackPanel>
+            </Grid>
+
+            <!-- Acciones junto a la lista sobre la que actúan, en el mismo orden que en el resto de secciones -->
+            <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,4,0,0">
+                <Button x:Name="btnAnadir" Click="btnAnadir_Click"
+                        ToolTip="Dar de alta un monitor nuevo">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="&#xE710;" Style="{StaticResource IconoBoton}"/>
+                        <TextBlock Text="Añadir"/>
+                    </StackPanel>
+                </Button>
+                <Button x:Name="btnEditar" Click="btnEditar_Click"
+                        ToolTip="Modificar los datos del monitor seleccionado">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="&#xE70F;" Style="{StaticResource IconoBoton}"/>
+                        <TextBlock Text="Editar"/>
+                    </StackPanel>
+                </Button>
+                <Button x:Name="btnEliminar" Style="{StaticResource BotonPeligro}" Click="btnEliminar_Click"
+                        ToolTip="Dar de baja al monitor seleccionado (pide confirmación)">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="&#xE74D;" Style="{StaticResource IconoBoton}"/>
+                        <TextBlock Text="Eliminar"/>
+                    </StackPanel>
+                </Button>
+            </StackPanel>
+
+            <!-- Tabla (sesión 5): foto pequeña para reconocer a la persona de un vistazo -->
+            <DataGrid x:Name="dgMonitores" Grid.Row="2" Margin="3,6,3,3"
+                      AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single"
+                      CanUserAddRows="False" CanUserDeleteRows="False" HeadersVisibility="Column"
+                      AlternationCount="2" AlternatingRowBackground="#F4F6F9" RowHeight="40"
+                      GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#E0E0E0"
+                      ToolTip="Selecciona un monitor para ver su ficha"
+                      SelectionChanged="dgMonitores_SelectionChanged">
+                <DataGrid.Columns>
+                    <DataGridTemplateColumn Header="" Width="44" CanUserSort="False">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Image Source="{Binding Foto}" Width="32" Height="32" Margin="2"
+                                       Stretch="UniformToFill"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTextColumn Header="Nombre" Binding="{Binding NombreCompleto}" Width="2*" ElementStyle="{StaticResource CeldaCentrada}"/>
+                    <DataGridTextColumn Header="Idiomas" Binding="{Binding IdiomasAbreviados}" Width="*" ElementStyle="{StaticResource CeldaCentrada}"/>
+                    <DataGridTextColumn Header="Disponible" Binding="{Binding DiasAbreviados}" Width="*" ElementStyle="{StaticResource CeldaCentrada}"/>
+                </DataGrid.Columns>
+            </DataGrid>
+
+            <TextBlock x:Name="lblRecuento" Grid.Row="3" Margin="3,2" Foreground="#555"/>
+        </Grid>
+
+        <GridSplitter Grid.Column="1" Width="6" HorizontalAlignment="Stretch" Background="Transparent"
+                      ToolTip="Arrastra para cambiar el ancho de la lista y de la ficha"/>
+
+        <!-- ================= DETALLE: ficha del monitor ================= -->
+        <GroupBox Grid.Column="2" Margin="3,0,0,0">
+            <GroupBox.Header>
+                <TextBlock x:Name="lblTituloFicha" Text="Ficha del monitor" Style="{StaticResource Titulo}"
+                           FontSize="17" Margin="2,0"/>
+            </GroupBox.Header>
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Sin monitores (lista vacía o filtro sin resultados) -->
+                <TextBlock x:Name="lblSinSeleccion" Grid.Row="0" Visibility="Collapsed" TextWrapping="Wrap"
+                           HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="#555"
+                           Text="No hay ningún monitor seleccionado. Elige uno de la lista o pulsa «Añadir»."/>
+
+                <ScrollViewer x:Name="svFicha" Grid.Row="0" VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="4">
+                        <!-- Foto y datos personales juntos (reconocimiento visual inmediato) -->
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <StackPanel Grid.Column="0" Grid.RowSpan="9" Margin="0,6,10,0">
+                                <Border BorderBrush="{StaticResource BrushCorporativo}" BorderThickness="1"
+                                        Width="130" Height="150" Background="{StaticResource BrushFondoMenu}">
+                                    <Grid>
+                                        <!-- Silueta que se ve mientras no hay foto -->
+                                        <TextBlock Text="&#xE77B;" FontFamily="Segoe MDL2 Assets" FontSize="64"
+                                                   Foreground="Gray" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        <Image x:Name="imgFoto" Stretch="UniformToFill"/>
+                                    </Grid>
+                                </Border>
+                                <Button x:Name="btnCambiarFoto" Click="btnCambiarFoto_Click" Margin="0,6,0,0"
+                                        ToolTip="Elegir una foto reciente del monitor (JPG, PNG, GIF o BMP)">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="&#xE722;" Style="{StaticResource IconoBoton}"/>
+                                        <TextBlock Text="Cambiar foto"/>
+                                    </StackPanel>
+                                </Button>
+                            </StackPanel>
+
+                            <TextBlock Grid.Row="0" Grid.Column="1" Text="Nombre *" Style="{StaticResource EtiquetaCampo}"/>
+                            <TextBox x:Name="txtNombre" Grid.Row="1" Grid.Column="1" MaxLength="40"
+                                     ToolTip="Nombre del monitor (obligatorio)" TextChanged="Campo_Cambiado"/>
+                            <TextBlock x:Name="errNombre" Grid.Row="2" Grid.Column="1" Style="{StaticResource ErrorCampo}"/>
+
+                            <TextBlock Grid.Row="0" Grid.Column="2" Text="Apellidos *" Style="{StaticResource EtiquetaCampo}"/>
+                            <TextBox x:Name="txtApellidos" Grid.Row="1" Grid.Column="2" MaxLength="60"
+                                     ToolTip="Apellidos del monitor (obligatorio)" TextChanged="Campo_Cambiado"/>
+                            <TextBlock x:Name="errApellidos" Grid.Row="2" Grid.Column="2" Style="{StaticResource ErrorCampo}"/>
+
+                            <TextBlock Grid.Row="3" Grid.Column="1" Text="Teléfono(s) *" Style="{StaticResource EtiquetaCampo}"/>
+                            <TextBox x:Name="txtTelefonos" Grid.Row="4" Grid.Column="1" MaxLength="80"
+                                     ToolTip="Uno o varios teléfonos de 9 cifras, separados por punto y coma. Ejemplo: 612 000 111; 699 000 222"
+                                     TextChanged="Campo_Cambiado"/>
+                            <TextBlock x:Name="errTelefonos" Grid.Row="5" Grid.Column="1" Style="{StaticResource ErrorCampo}"/>
+
+                            <TextBlock Grid.Row="3" Grid.Column="2" Text="Correo(s) electrónico(s)" Style="{StaticResource EtiquetaCampo}"/>
+                            <TextBox x:Name="txtCorreos" Grid.Row="4" Grid.Column="2" MaxLength="120"
+                                     ToolTip="Opcional. Uno o varios correos separados por punto y coma. Ejemplo: ana@correo.es"
+                                     TextChanged="Campo_Cambiado"/>
+                            <TextBlock x:Name="errCorreos" Grid.Row="5" Grid.Column="2" Style="{StaticResource ErrorCampo}"/>
+
+                            <TextBlock Grid.Row="6" Grid.Column="1" Grid.ColumnSpan="2" Text="Formación"
+                                       Style="{StaticResource EtiquetaCampo}"/>
+                            <ComboBox x:Name="cbFormacion" Grid.Row="7" Grid.Column="1" Grid.ColumnSpan="2"
+                                      IsEditable="True" Margin="3" VerticalContentAlignment="Center"
+                                      ToolTip="Elige una titulación de la lista o escribe otra"/>
+                        </Grid>
+
+                        <!-- Idiomas y días con casillas: reconocer en lugar de escribir (menos errores) -->
+                        <TextBlock Text="Idiomas *" Style="{StaticResource EtiquetaCampo}" Margin="3,12,3,0"/>
+                        <WrapPanel x:Name="pnlIdiomas" Margin="0,2,0,0"
+                                   ToolTip="Marca todos los idiomas que habla el monitor"/>
+                        <TextBlock x:Name="errIdiomas" Style="{StaticResource ErrorCampo}"/>
+
+                        <TextBlock Text="Restricciones de disponibilidad *" Style="{StaticResource EtiquetaCampo}"
+                                   Margin="3,10,3,0"/>
+                        <WrapPanel Margin="0,2,0,0" ToolTip="Marca los días de la semana en que el monitor puede trabajar">
+                            <CheckBox x:Name="chkLunes" Content="L" Tag="Lunes" ToolTip="Lunes" Style="{StaticResource CasillaDia}" Click="Campo_Cambiado"/>
+                            <CheckBox x:Name="chkMartes" Content="M" Tag="Martes" ToolTip="Martes" Style="{StaticResource CasillaDia}" Click="Campo_Cambiado"/>
+                            <CheckBox x:Name="chkMiercoles" Content="X" Tag="Miércoles" ToolTip="Miércoles" Style="{StaticResource CasillaDia}" Click="Campo_Cambiado"/>
+                            <CheckBox x:Name="chkJueves" Content="J" Tag="Jueves" ToolTip="Jueves" Style="{StaticResource CasillaDia}" Click="Campo_Cambiado"/>
+                            <CheckBox x:Name="chkViernes" Content="V" Tag="Viernes" ToolTip="Viernes" Style="{StaticResource CasillaDia}" Click="Campo_Cambiado"/>
+                            <CheckBox x:Name="chkSabado" Content="S" Tag="Sábado" ToolTip="Sábado" Style="{StaticResource CasillaDia}" Click="Campo_Cambiado"/>
+                            <CheckBox x:Name="chkDomingo" Content="D" Tag="Domingo" ToolTip="Domingo" Style="{StaticResource CasillaDia}" Click="Campo_Cambiado"/>
+                        </WrapPanel>
+                        <TextBlock x:Name="errDias" Style="{StaticResource ErrorCampo}"/>
+
+                        <!-- Actividades asignadas (RF-25), enlazadas con su sección -->
+                        <TextBlock Text="Actividades asignadas" Style="{StaticResource EtiquetaCampo}" Margin="3,12,3,0"/>
+                        <ListBox x:Name="lstActividades" Margin="3" MinHeight="70" MaxHeight="120"
+                                 ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                 ToolTip="Actividades en las que participa este monitor">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding}" TextWrapping="Wrap"/>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                        <TextBlock Margin="3,0">
+                            <Hyperlink x:Name="lnkVerActividades" Click="lnkVerActividades_Click"
+                                       ToolTip="Ir a la sección Actividades (Ctrl+5)">
+                                <Run Text="Ver estas actividades"/>
+                            </Hyperlink>
+                        </TextBlock>
+                    </StackPanel>
+                </ScrollViewer>
+
+                <!-- Barra de acciones del formulario: Guardar (verde) siempre a la derecha -->
+                <Grid Grid.Row="1" Margin="0,8,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock x:Name="lblModo" Grid.Column="0" VerticalAlignment="Center" Margin="3,0"
+                               TextWrapping="Wrap" Foreground="#555"/>
+                    <Button x:Name="btnCancelar" Grid.Column="1" Click="btnCancelar_Click" MinWidth="110"
+                            ToolTip="Descartar los cambios de la ficha">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE711;" Style="{StaticResource IconoBoton}"/>
+                            <TextBlock Text="Cancelar"/>
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="btnGuardar" Grid.Column="2" Style="{StaticResource BotonPrincipal}"
+                            Click="btnGuardar_Click" MinWidth="120"
+                            ToolTip="Guardar los datos del monitor (se activa cuando todos los campos son correctos)">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE74E;" Style="{StaticResource IconoBoton}"/>
+                            <TextBlock Text="Guardar"/>
+                        </StackPanel>
+                    </Button>
+                </Grid>
+            </Grid>
+        </GroupBox>
+    </Grid>
+</Page>

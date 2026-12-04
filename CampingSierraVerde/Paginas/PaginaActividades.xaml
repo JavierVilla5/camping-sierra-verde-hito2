@@ -1,0 +1,367 @@
+<Page x:Class="CampingSierraVerde.Paginas.PaginaActividades"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:ctl="clr-namespace:CampingSierraVerde.Controles"
+      Title="Actividades" Loaded="Page_Loaded">
+
+    <!--
+        ACTIVIDADES (boceto 08). Requisitos: RF-26 a RF-29.
+        Misma estructura que Monitores (consistencia y aprendizaje rápido): lista a la izquierda con
+        Añadir, Editar y Eliminar junto a ella, y ficha a la derecha, de solo lectura hasta pulsar
+        Añadir o Editar. Días con casillas, horas con desplegables y cupos con selector numérico
+        para que no se puedan escribir horarios o números no válidos. Barra de inscritos respecto al
+        cupo y advertencias en amarillo con icono.
+    -->
+    <Page.Resources>
+        <Style x:Key="IconoBoton" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Segoe MDL2 Assets"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="Margin" Value="0,0,8,0"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+        <Style x:Key="EtiquetaCampo" TargetType="TextBlock">
+            <Setter Property="Margin" Value="3,6,3,0"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+        <Style x:Key="ErrorCampo" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{StaticResource BrushError}"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Margin" Value="3,0,3,2"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="Visibility" Value="Collapsed"/>
+        </Style>
+        <Style x:Key="CasillaDia" TargetType="CheckBox">
+            <Setter Property="Margin" Value="3,4,12,4"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+        <Style x:Key="CeldaCentrada" TargetType="TextBlock">
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="2,0"/>
+        </Style>
+    </Page.Resources>
+
+    <Grid Margin="8">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="40*" MinWidth="320"/>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="60*" MinWidth="440"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- ================= MAESTRO: lista de actividades ================= -->
+        <Grid x:Name="pnlLista" Grid.Column="0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <Grid Grid.Row="0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <Grid Grid.Column="0">
+                    <TextBox x:Name="txtBuscar" Padding="26,3,3,3"
+                             ToolTip="Escribe parte del nombre, la zona o el monitor para filtrar la lista"
+                             TextChanged="txtBuscar_TextChanged"/>
+                    <TextBlock Text="&#xE721;" FontFamily="Segoe MDL2 Assets" Margin="12,0,0,0"
+                               VerticalAlignment="Center" IsHitTestVisible="False" Foreground="Gray"/>
+                    <TextBlock x:Name="lblBuscarPista" Text="Buscar actividad…" Margin="32,0,0,0"
+                               VerticalAlignment="Center" IsHitTestVisible="False" Foreground="Gray"/>
+                </Grid>
+                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                    <TextBlock Text="Público:" VerticalAlignment="Center" Margin="8,0,2,0"/>
+                    <ComboBox x:Name="cbPublico" MinWidth="110" Margin="3" VerticalContentAlignment="Center"
+                              ToolTip="Mostrar solo las actividades para este público"
+                              SelectionChanged="cbPublico_SelectionChanged"/>
+                </StackPanel>
+            </Grid>
+
+            <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,4,0,0">
+                <Button x:Name="btnAnadir" Click="btnAnadir_Click" ToolTip="Crear una actividad nueva">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="&#xE710;" Style="{StaticResource IconoBoton}"/>
+                        <TextBlock Text="Añadir"/>
+                    </StackPanel>
+                </Button>
+                <Button x:Name="btnEditar" Click="btnEditar_Click" ToolTip="Modificar la actividad seleccionada">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="&#xE70F;" Style="{StaticResource IconoBoton}"/>
+                        <TextBlock Text="Editar"/>
+                    </StackPanel>
+                </Button>
+                <Button x:Name="btnEliminar" Style="{StaticResource BotonPeligro}" Click="btnEliminar_Click"
+                        ToolTip="Eliminar la actividad seleccionada (pide confirmación)">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="&#xE74D;" Style="{StaticResource IconoBoton}"/>
+                        <TextBlock Text="Eliminar"/>
+                    </StackPanel>
+                </Button>
+            </StackPanel>
+
+            <DataGrid x:Name="dgActividades" Grid.Row="2" Margin="3,6,3,3"
+                      AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single"
+                      CanUserAddRows="False" CanUserDeleteRows="False" HeadersVisibility="Column"
+                      AlternationCount="2" AlternatingRowBackground="#F4F6F9" RowHeight="32"
+                      GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#E0E0E0"
+                      ToolTip="Selecciona una actividad para ver su ficha"
+                      SelectionChanged="dgActividades_SelectionChanged">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Actividad" Binding="{Binding Nombre}" Width="2*" ElementStyle="{StaticResource CeldaCentrada}"/>
+                    <DataGridTextColumn Header="Público" Binding="{Binding DestinatariosTexto}" Width="*" ElementStyle="{StaticResource CeldaCentrada}"/>
+                    <!-- Inscritos con aviso amarillo e icono cuando no se llega al cupo mínimo (RF-29, RNF-05) -->
+                    <DataGridTemplateColumn Header="Inscritos" Width="*" SortMemberPath="Inscritos">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding InscritosTexto}" VerticalAlignment="Center"/>
+                                    <Border x:Name="avisoCupo" Background="{StaticResource BrushAdvertencia}"
+                                            CornerRadius="3" Padding="4,1" Margin="6,0,0,0" Visibility="Collapsed"
+                                            ToolTip="No alcanza el cupo mínimo">
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="&#xE7BA;" FontFamily="Segoe MDL2 Assets" FontSize="11"
+                                                       VerticalAlignment="Center" Margin="0,0,4,0"/>
+                                            <TextBlock Text="mín." FontSize="11" VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                    </Border>
+                                </StackPanel>
+                                <DataTemplate.Triggers>
+                                    <DataTrigger Binding="{Binding CupoMinimoAlcanzado}" Value="False">
+                                        <Setter TargetName="avisoCupo" Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </DataTemplate.Triggers>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+
+            <TextBlock x:Name="lblRecuento" Grid.Row="3" Margin="3,2" Foreground="#555"/>
+        </Grid>
+
+        <GridSplitter Grid.Column="1" Width="6" HorizontalAlignment="Stretch" Background="Transparent"
+                      ToolTip="Arrastra para cambiar el ancho de la lista y de la ficha"/>
+
+        <!-- ================= DETALLE: ficha de la actividad ================= -->
+        <GroupBox Grid.Column="2" Margin="3,0,0,0">
+            <GroupBox.Header>
+                <TextBlock x:Name="lblTituloFicha" Text="Ficha de la actividad" Style="{StaticResource Titulo}"
+                           FontSize="17" Margin="2,0"/>
+            </GroupBox.Header>
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock x:Name="lblSinSeleccion" Grid.Row="0" Visibility="Collapsed" TextWrapping="Wrap"
+                           HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="#555"
+                           Text="No hay ninguna actividad seleccionada. Elige una de la lista o pulsa «Añadir»."/>
+
+                <ScrollViewer x:Name="svFicha" Grid.Row="0" VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="4">
+                        <!-- Nombre y zona -->
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Nombre *" Style="{StaticResource EtiquetaCampo}"/>
+                                <TextBox x:Name="txtNombre" MaxLength="50"
+                                         ToolTip="Nombre de la actividad (obligatorio y distinto del de las demás)"
+                                         TextChanged="Campo_Cambiado"/>
+                                <TextBlock x:Name="errNombre" Style="{StaticResource ErrorCampo}"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1">
+                                <TextBlock Text="Zona del camping" Style="{StaticResource EtiquetaCampo}"/>
+                                <ComboBox x:Name="cbZona" IsEditable="True" Margin="3" VerticalContentAlignment="Center"
+                                          ToolTip="Lugar donde se hace la actividad: elige uno de la lista o escribe otro"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <!-- Monitores y destinatarios -->
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Monitor/es *" Style="{StaticResource EtiquetaCampo}"/>
+                                <ListBox x:Name="lstMonitores" Margin="3" MinHeight="52" MaxHeight="90"
+                                         DisplayMemberPath="NombreCompleto"
+                                         ToolTip="Monitores asignados a la actividad"
+                                         SelectionChanged="lstMonitores_SelectionChanged"/>
+                                <TextBlock x:Name="errMonitores" Style="{StaticResource ErrorCampo}"/>
+                                <!-- Asignación simple (RF-28): solo se ofrecen los disponibles todos los días marcados -->
+                                <Grid x:Name="pnlAsignar">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                    </Grid.RowDefinitions>
+                                    <ComboBox x:Name="cbMonitorDisponible" Grid.Row="0" Grid.ColumnSpan="3" Margin="3"
+                                              DisplayMemberPath="NombreCompleto" VerticalContentAlignment="Center"
+                                              ToolTip="Solo aparecen los monitores disponibles todos los días marcados en el horario"
+                                              SelectionChanged="cbMonitorDisponible_SelectionChanged"/>
+                                    <Button x:Name="btnAsignarMonitor" Grid.Row="1" Grid.Column="1" Click="btnAsignarMonitor_Click"
+                                            ToolTip="Añadir el monitor elegido a la actividad" Padding="8,2">
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="&#xE710;" Style="{StaticResource IconoBoton}" FontSize="12" Margin="0,0,4,0"/>
+                                            <TextBlock Text="Añadir"/>
+                                        </StackPanel>
+                                    </Button>
+                                    <Button x:Name="btnQuitarMonitor" Grid.Row="1" Grid.Column="2" Click="btnQuitarMonitor_Click"
+                                            ToolTip="Quitar de la actividad el monitor seleccionado en la lista" Padding="8,2">
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="&#xE738;" Style="{StaticResource IconoBoton}" FontSize="12" Margin="0,0,4,0"/>
+                                            <TextBlock Text="Quitar"/>
+                                        </StackPanel>
+                                    </Button>
+                                </Grid>
+                                <TextBlock x:Name="lblSinDisponibles" Margin="3,0" FontSize="12" Foreground="#555"
+                                           TextWrapping="Wrap" Visibility="Collapsed"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1">
+                                <TextBlock Text="Destinatarios *" Style="{StaticResource EtiquetaCampo}"/>
+                                <WrapPanel Margin="3,6,3,0" ToolTip="Público al que va dirigida la actividad">
+                                    <RadioButton x:Name="rbAdultos" Content="Adultos" ToolTip="Actividad solo para adultos" GroupName="Destinatarios"
+                                                 Margin="0,0,16,4" Click="Campo_Cambiado"/>
+                                    <RadioButton x:Name="rbNinos" Content="Niños" ToolTip="Actividad solo para niños" GroupName="Destinatarios"
+                                                 Margin="0,0,16,4" Click="Campo_Cambiado"/>
+                                    <RadioButton x:Name="rbTodos" Content="Todos" ToolTip="Actividad para adultos y niños" GroupName="Destinatarios"
+                                                 Margin="0,0,16,4" Click="Campo_Cambiado"/>
+                                </WrapPanel>
+                                <TextBlock x:Name="errDestinatarios" Style="{StaticResource ErrorCampo}"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <!-- Horario: días con casillas y horas con desplegables -->
+                        <TextBlock Text="Horario *" Style="{StaticResource EtiquetaCampo}" Margin="3,10,3,0"/>
+                        <WrapPanel Margin="0,2,0,0">
+                            <WrapPanel x:Name="pnlDias" ToolTip="Días de la semana en que se hace la actividad">
+                                <CheckBox x:Name="chkLunes" Content="L" Tag="Lunes" ToolTip="Lunes" Style="{StaticResource CasillaDia}" Click="Dia_Cambiado"/>
+                                <CheckBox x:Name="chkMartes" Content="M" Tag="Martes" ToolTip="Martes" Style="{StaticResource CasillaDia}" Click="Dia_Cambiado"/>
+                                <CheckBox x:Name="chkMiercoles" Content="X" Tag="Miércoles" ToolTip="Miércoles" Style="{StaticResource CasillaDia}" Click="Dia_Cambiado"/>
+                                <CheckBox x:Name="chkJueves" Content="J" Tag="Jueves" ToolTip="Jueves" Style="{StaticResource CasillaDia}" Click="Dia_Cambiado"/>
+                                <CheckBox x:Name="chkViernes" Content="V" Tag="Viernes" ToolTip="Viernes" Style="{StaticResource CasillaDia}" Click="Dia_Cambiado"/>
+                                <CheckBox x:Name="chkSabado" Content="S" Tag="Sábado" ToolTip="Sábado" Style="{StaticResource CasillaDia}" Click="Dia_Cambiado"/>
+                                <CheckBox x:Name="chkDomingo" Content="D" Tag="Domingo" ToolTip="Domingo" Style="{StaticResource CasillaDia}" Click="Dia_Cambiado"/>
+                            </WrapPanel>
+                            <StackPanel Orientation="Horizontal" Margin="8,0,0,0">
+                                <ComboBox x:Name="cbHoraInicio" Width="80" Margin="3" VerticalContentAlignment="Center"
+                                          ToolTip="Hora de inicio" SelectionChanged="Hora_Cambiada"/>
+                                <TextBlock Text="&#xE72A;" FontFamily="Segoe MDL2 Assets" VerticalAlignment="Center"
+                                           Margin="4,0"/>
+                                <ComboBox x:Name="cbHoraFin" Width="80" Margin="3" VerticalContentAlignment="Center"
+                                          ToolTip="Hora de fin (posterior a la de inicio)" SelectionChanged="Hora_Cambiada"/>
+                            </StackPanel>
+                        </WrapPanel>
+                        <TextBlock x:Name="errHorario" Style="{StaticResource ErrorCampo}"/>
+
+                        <!-- Cupos con selector numérico e inscritos con barra de progreso (RF-29) -->
+                        <Grid Margin="0,6,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                                <TextBlock Text="Cupo mínimo *" Style="{StaticResource EtiquetaCampo}"/>
+                                <ctl:SelectorNumerico x:Name="numCupoMinimo" Ayuda="Personas que hacen falta para que la actividad se haga" Width="100" HorizontalAlignment="Left"
+                                                      Minimo="1" Maximo="200" ValorCambiado="Cupo_Cambiado"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Margin="0,0,10,0">
+                                <TextBlock Text="Cupo máximo *" Style="{StaticResource EtiquetaCampo}"/>
+                                <ctl:SelectorNumerico x:Name="numCupoMaximo" Ayuda="Plazas disponibles: no puede ser menor que el mínimo ni que los inscritos" Width="100" HorizontalAlignment="Left"
+                                                      Minimo="1" Maximo="200" ValorCambiado="Cupo_Cambiado"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <TextBlock x:Name="lblInscritos" Text="Inscritos" Style="{StaticResource EtiquetaCampo}"/>
+                                <ProgressBar x:Name="pbInscritos" Height="18" Margin="3,6,3,3"
+                                             Foreground="{StaticResource BrushPrincipal}"
+                                             ToolTip="Inscritos respecto al cupo máximo"/>
+                            </StackPanel>
+                        </Grid>
+                        <TextBlock x:Name="errCupos" Style="{StaticResource ErrorCampo}"/>
+
+                        <!-- Precios -->
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Precio por hora (€)" Style="{StaticResource EtiquetaCampo}"/>
+                                <TextBox x:Name="txtPrecioHora" MaxLength="8" HorizontalContentAlignment="Right"
+                                         ToolTip="Precio en euros por hora; 0 si no se cobra por horas. Ejemplo: 12,50"
+                                         TextChanged="Campo_Cambiado"/>
+                                <TextBlock x:Name="errPrecioHora" Style="{StaticResource ErrorCampo}"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1">
+                                <TextBlock Text="Precio por mes (€)" Style="{StaticResource EtiquetaCampo}"/>
+                                <TextBox x:Name="txtPrecioMes" MaxLength="8" HorizontalContentAlignment="Right"
+                                         ToolTip="Precio en euros por mes; 0 si no hay tarifa mensual. Ejemplo: 60"
+                                         TextChanged="Campo_Cambiado"/>
+                                <TextBlock x:Name="errPrecioMes" Style="{StaticResource ErrorCampo}"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <TextBlock Text="Descripción" Style="{StaticResource EtiquetaCampo}"/>
+                        <TextBox x:Name="txtDescripcion" MinHeight="52" TextWrapping="Wrap" AcceptsReturn="True"
+                                 VerticalContentAlignment="Top" MaxLength="400"
+                                 ToolTip="Breve explicación de la actividad para informar a los clientes"/>
+
+                        <TextBlock Text="Material necesario" Style="{StaticResource EtiquetaCampo}"/>
+                        <TextBox x:Name="txtMaterial" MaxLength="200"
+                                 ToolTip="Material que hay que llevar o que aporta el camping"/>
+
+                        <!-- Advertencias en amarillo con icono (RF-29, RNF-05) -->
+                        <Border x:Name="pnlAviso" Background="{StaticResource BrushAdvertencia}" CornerRadius="4"
+                                Padding="8,6" Margin="3,10,3,3" Visibility="Collapsed">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="&#xE7BA;" FontFamily="Segoe MDL2 Assets" FontSize="16"
+                                           VerticalAlignment="Top" Margin="0,1,8,0"/>
+                                <TextBlock x:Name="lblAviso" Grid.Column="1" TextWrapping="Wrap"/>
+                            </Grid>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+
+                <Grid Grid.Row="1" Margin="0,8,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock x:Name="lblModo" Grid.Column="0" VerticalAlignment="Center" Margin="3,0"
+                               TextWrapping="Wrap" Foreground="#555"/>
+                    <Button x:Name="btnCancelar" Grid.Column="1" Click="btnCancelar_Click" MinWidth="110"
+                            ToolTip="Descartar los cambios de la ficha">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE711;" Style="{StaticResource IconoBoton}"/>
+                            <TextBlock Text="Cancelar"/>
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="btnGuardar" Grid.Column="2" Style="{StaticResource BotonPrincipal}"
+                            Click="btnGuardar_Click" MinWidth="120"
+                            ToolTip="Guardar la actividad (se activa cuando todos los campos son correctos)">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE74E;" Style="{StaticResource IconoBoton}"/>
+                            <TextBlock Text="Guardar"/>
+                        </StackPanel>
+                    </Button>
+                </Grid>
+            </Grid>
+        </GroupBox>
+    </Grid>
+</Page>

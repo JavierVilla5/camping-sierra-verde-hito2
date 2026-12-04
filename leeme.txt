@@ -1,0 +1,56 @@
+CAMPING SIERRA VERDE · GESTOR
+Prototipo del Hito 2 (versión 0.2, diciembre de 2026)
+Interacción Persona-Ordenador I · Grado en Ingeniería Informática · UCLM · Curso 2026/27
+
+
+INTEGRANTES
+-----------
+- Rodrigo Muñoz Martín
+- Javier Villanueva Crespo
+
+
+USUARIOS DE PRUEBA
+------------------
+Usuario: lmartin    Contraseña: ipo1    (Laura Martín Ruiz)
+Usuario: cortega    Contraseña: ipo1    (Carlos Ortega Sanz)
+
+En el login, escribe el usuario, pulsa Intro, escribe la contraseña y vuelve a pulsar Intro.
+
+
+CÓMO EJECUTARLO
+---------------
+Requisitos: Windows con .NET Framework 4.7.2 y Visual Studio 2022 o posterior (la edición Community vale).
+
+1. Descomprime el .zip en cualquier carpeta.
+2. Abre CampingSierraVerde\CampingSierraVerde.sln con Visual Studio.
+3. Pulsa F5 (Iniciar).
+
+Las imágenes y los datos de prueba van incluidos en el ejecutable como recursos: no hace falta copiar
+ningún archivo más ni ejecutarlo desde una carpeta concreta.
+
+Si Windows 11 bloquea el programa con el mensaje «Una directiva de Control de aplicaciones bloqueó este
+archivo», es Smart App Control, que bloquea los programas sin firma digital. En ese caso, ejecútalo en un
+equipo que no lo tenga activado (por ejemplo, los del laboratorio).
+
+
+QUÉ SE PUEDE PROBAR
+-------------------
+- Inicio: resumen del día, próximas llegadas (registrar llegada), avisos y acciones rápidas.
+- Alojamientos: parcelas y bungalows con búsqueda y filtros, ficha, alta, modificación, baja y cambio de estado.
+- Reservas: búsqueda y filtros, calendario, nueva reserva con validación y cálculo del importe,
+  edición, check-in, check-out y cancelación.
+- Monitores y Actividades: listas con búsqueda y filtros, ficha, alta, modificación y baja; asignación de
+  monitores según su disponibilidad y aviso de cupo mínimo.
+- Ayuda por tareas con F1 (en el tema de la pantalla actual), Acerca de (desde la ayuda) y salida con
+  confirmación desde cualquier pantalla.
+
+Atajos de teclado: Ctrl+1 … Ctrl+5 (secciones), Ctrl+N (nueva reserva), F1 (ayuda), Esc (cerrar diálogos).
+
+
+NOTAS
+-----
+- No hay persistencia: los datos de prueba se cargan al iniciar y los cambios se pierden al cerrar.
+- Las fechas de las reservas de prueba son relativas al día en que se ejecuta la aplicación, para que
+  siempre haya llegadas, salidas y estancias en curso «hoy».
+- Fuera de este hito (previsto para la entrega final): plano del camping, planning semanal de reservas,
+  preferencias (tamaño de letra y tema) y gestión de tarifas.

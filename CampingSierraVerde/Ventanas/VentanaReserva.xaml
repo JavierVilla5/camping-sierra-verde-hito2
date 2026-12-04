@@ -1,0 +1,287 @@
+<Window x:Class="CampingSierraVerde.Ventanas.VentanaReserva"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ctl="clr-namespace:CampingSierraVerde.Controles"
+        Title="Nueva reserva" Width="980" Height="690" MinWidth="860" MinHeight="600"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False" ResizeMode="CanResizeWithGrip"
+        FontFamily="Segoe UI" FontSize="14"
+        Closing="Window_Closing" PreviewKeyDown="Window_PreviewKeyDown">
+
+    <!--
+        NUEVA RESERVA / VER Y EDITAR RESERVA (boceto 06), ventana modal (ShowDialog, sesión 4).
+        Requisitos: RF-14 (disponibilidad), RF-15 (datos de la reserva), RF-17 (validación) y RF-21 (importe).
+        Formulario en tres bloques numerados con región común (GroupBox) en el orden natural de la tarea;
+        controles específicos (DatePicker, desplegables de horas, selector numérico de ocupantes con el
+        máximo del alojamiento); validación en el momento junto a cada campo; resumen que se actualiza
+        solo; obligatorios con * y leyenda; Guardar desactivado hasta que todo es válido; Cancelar con
+        datos introducidos pide confirmación.
+    -->
+    <Window.Resources>
+        <Style x:Key="IconoBoton" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Segoe MDL2 Assets"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="Margin" Value="0,0,8,0"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+        <Style x:Key="EtiquetaCampo" TargetType="TextBlock">
+            <Setter Property="Margin" Value="3,6,3,0"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+        <Style x:Key="ErrorCampo" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{StaticResource BrushError}"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Margin" Value="3,0,3,2"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="Visibility" Value="Collapsed"/>
+        </Style>
+        <Style x:Key="TituloBloque" TargetType="TextBlock">
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="{StaticResource BrushCorporativo}"/>
+        </Style>
+        <Style x:Key="EtiquetaResumen" TargetType="TextBlock">
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Margin" Value="0,3,12,3"/>
+        </Style>
+        <Style x:Key="ValorResumen" TargetType="TextBlock">
+            <Setter Property="Margin" Value="0,3"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="62*"/>
+            <ColumnDefinition Width="38*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- ================= Formulario ================= -->
+        <ScrollViewer Grid.Row="0" Grid.Column="0" VerticalScrollBarVisibility="Auto">
+            <StackPanel x:Name="pnlFormulario" Margin="0,0,6,0">
+
+                <!-- 1. Estancia -->
+                <GroupBox>
+                    <GroupBox.Header>
+                        <TextBlock Text="1. Estancia" Style="{StaticResource TituloBloque}"/>
+                    </GroupBox.Header>
+                    <StackPanel>
+                        <TextBlock Text="Alojamiento *" Style="{StaticResource EtiquetaCampo}"/>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <ComboBox x:Name="cbAlojamiento" Grid.Column="0" Margin="3" VerticalContentAlignment="Center"
+                                      DisplayMemberPath="Texto" TabIndex="1"
+                                      ToolTip="Parcela o bungalow que se reserva; entre paréntesis, cuántas personas caben como máximo"
+                                      SelectionChanged="cbAlojamiento_SelectionChanged"/>
+                            <Button x:Name="btnDisponibilidad" Grid.Column="1" Click="btnDisponibilidad_Click"
+                                    ToolTip="Ver las fechas en que el alojamiento elegido ya está reservado">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="&#xE787;" Style="{StaticResource IconoBoton}"/>
+                                    <TextBlock Text="Ver disponibilidad"/>
+                                </StackPanel>
+                            </Button>
+                        </Grid>
+                        <TextBlock x:Name="errAlojamiento" Style="{StaticResource ErrorCampo}"/>
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Fecha de entrada *" Style="{StaticResource EtiquetaCampo}"/>
+                                <DatePicker x:Name="dpEntrada" Margin="3" TabIndex="2" FirstDayOfWeek="Monday"
+                                            ToolTip="Día de llegada: escríbelo (dd/mm/aaaa) o elígelo en el calendario"
+                                            SelectedDateChanged="Fecha_Cambiada"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1">
+                                <TextBlock Text="Fecha de salida *" Style="{StaticResource EtiquetaCampo}"/>
+                                <DatePicker x:Name="dpSalida" Margin="3" TabIndex="3" FirstDayOfWeek="Monday"
+                                            ToolTip="Día de salida: posterior al de entrada"
+                                            SelectedDateChanged="Fecha_Cambiada"/>
+                            </StackPanel>
+                            <!-- Feedback de las fechas: noches y estancia mínima, con icono -->
+                            <TextBlock x:Name="lblNoches" Grid.Column="2" Margin="8,30,3,0" TextWrapping="Wrap"
+                                       VerticalAlignment="Top" FontSize="13"/>
+                        </Grid>
+                        <TextBlock x:Name="errFechas" Style="{StaticResource ErrorCampo}"/>
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Llegada estimada *" Style="{StaticResource EtiquetaCampo}"/>
+                                <ComboBox x:Name="cbHoraLlegada" Margin="3" TabIndex="4" VerticalContentAlignment="Center"
+                                          ToolTip="Hora aproximada a la que llegarán" SelectionChanged="Campo_Cambiado"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1">
+                                <TextBlock Text="Salida estimada *" Style="{StaticResource EtiquetaCampo}"/>
+                                <ComboBox x:Name="cbHoraSalida" Margin="3" TabIndex="5" VerticalContentAlignment="Center"
+                                          ToolTip="Hora aproximada a la que dejarán el alojamiento el día de salida"
+                                          SelectionChanged="Campo_Cambiado"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Ocupantes *" Style="{StaticResource EtiquetaCampo}"/>
+                                <StackPanel Orientation="Horizontal">
+                                    <ctl:SelectorNumerico x:Name="numOcupantes" Ayuda="Personas que se alojan; no puede pasar de la capacidad del alojamiento" Width="90" Minimo="1" Maximo="6"
+                                                          TabIndex="6" ValorCambiado="numOcupantes_ValorCambiado"/>
+                                    <TextBlock x:Name="lblMaxOcupantes" VerticalAlignment="Center" Margin="6,0,0,0"
+                                               Foreground="#555"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Grid>
+                        <TextBlock x:Name="errOcupantes" Style="{StaticResource ErrorCampo}"/>
+                    </StackPanel>
+                </GroupBox>
+
+                <!-- 2. Datos del cliente -->
+                <GroupBox>
+                    <GroupBox.Header>
+                        <TextBlock Text="2. Datos del cliente" Style="{StaticResource TituloBloque}"/>
+                    </GroupBox.Header>
+                    <StackPanel>
+                        <TextBlock Text="Nombre y apellidos *" Style="{StaticResource EtiquetaCampo}"/>
+                        <TextBox x:Name="txtTitular" MaxLength="60" TabIndex="7"
+                                 ToolTip="Nombre de la persona que hace la reserva" TextChanged="Campo_Cambiado"/>
+                        <TextBlock x:Name="errTitular" Style="{StaticResource ErrorCampo}"/>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Teléfono de contacto *" Style="{StaticResource EtiquetaCampo}"/>
+                                <TextBox x:Name="txtTelefono" MaxLength="16" TabIndex="8"
+                                         ToolTip="Teléfono de 9 cifras, por ejemplo 612 345 678" TextChanged="Campo_Cambiado"/>
+                                <TextBlock x:Name="errTelefono" Style="{StaticResource ErrorCampo}"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1">
+                                <TextBlock Text="Teléfono 2 (opcional)" Style="{StaticResource EtiquetaCampo}"/>
+                                <TextBox x:Name="txtTelefono2" MaxLength="16" TabIndex="9"
+                                         ToolTip="Otro teléfono, si lo hay" TextChanged="Campo_Cambiado"/>
+                                <TextBlock x:Name="errTelefono2" Style="{StaticResource ErrorCampo}"/>
+                            </StackPanel>
+                        </Grid>
+                        <TextBlock Text="Correo electrónico (opcional)" Style="{StaticResource EtiquetaCampo}"/>
+                        <TextBox x:Name="txtEmail" MaxLength="80" TabIndex="10"
+                                 ToolTip="Para enviar la confirmación, por ejemplo marta.garcia@correo.es" TextChanged="Campo_Cambiado"/>
+                        <TextBlock x:Name="errEmail" Style="{StaticResource ErrorCampo}"/>
+                    </StackPanel>
+                </GroupBox>
+
+                <!-- 3. Solicitudes especiales -->
+                <GroupBox>
+                    <GroupBox.Header>
+                        <TextBlock Text="3. Solicitudes especiales" Style="{StaticResource TituloBloque}"/>
+                    </GroupBox.Header>
+                    <StackPanel>
+                        <WrapPanel Margin="0,4,0,4">
+                            <CheckBox x:Name="chkCuna" Content="Cuna" Margin="3,0,24,0" TabIndex="11"
+                                      ToolTip="Preparar una cuna en el alojamiento" Click="Campo_Cambiado"/>
+                            <CheckBox x:Name="chkMovilidad" Content="Movilidad reducida" Margin="3,0,24,0" TabIndex="12"
+                                      ToolTip="Algún ocupante tiene movilidad reducida" Click="Campo_Cambiado"/>
+                            <CheckBox x:Name="chkMenaje" Content="Menaje adicional" Margin="3,0,24,0" TabIndex="13"
+                                      ToolTip="Necesitan menaje de cocina adicional" Click="Campo_Cambiado"/>
+                            <CheckBox x:Name="chkPagoPendiente" Content="Pago pendiente" Margin="3,0,24,0" TabIndex="14"
+                                      ToolTip="Marca si la reserva todavía no está pagada (queda «Pendiente de pago»)"
+                                      Click="Campo_Cambiado"/>
+                        </WrapPanel>
+                        <TextBox x:Name="txtObservaciones" MinHeight="56" TextWrapping="Wrap" AcceptsReturn="True"
+                                 VerticalContentAlignment="Top" MaxLength="300" TabIndex="15"
+                                 ToolTip="Observaciones: cualquier otra petición del cliente" TextChanged="Campo_Cambiado"/>
+                    </StackPanel>
+                </GroupBox>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- ================= Resumen y consejo ================= -->
+        <StackPanel Grid.Row="0" Grid.Column="1" Margin="6,8,0,0">
+            <Border Background="{StaticResource BrushInformacion}" BorderBrush="{StaticResource BrushCorporativo}"
+                    BorderThickness="1" CornerRadius="4" Padding="14,10">
+                <StackPanel>
+                    <TextBlock Text="Resumen" Style="{StaticResource Titulo}" Margin="0,0,0,6"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <TextBlock Grid.Row="0" Text="Alojamiento:" Style="{StaticResource EtiquetaResumen}"/>
+                        <TextBlock x:Name="resAlojamiento" Grid.Row="0" Grid.Column="1" Style="{StaticResource ValorResumen}"/>
+                        <TextBlock Grid.Row="1" Text="Fechas:" Style="{StaticResource EtiquetaResumen}"/>
+                        <TextBlock x:Name="resFechas" Grid.Row="1" Grid.Column="1" Style="{StaticResource ValorResumen}"/>
+                        <TextBlock Grid.Row="2" Text="Noches:" Style="{StaticResource EtiquetaResumen}"/>
+                        <TextBlock x:Name="resNoches" Grid.Row="2" Grid.Column="1" Style="{StaticResource ValorResumen}"/>
+                        <TextBlock Grid.Row="3" Text="Temporada:" Style="{StaticResource EtiquetaResumen}"/>
+                        <TextBlock x:Name="resTemporada" Grid.Row="3" Grid.Column="1" Style="{StaticResource ValorResumen}"/>
+                        <TextBlock Grid.Row="4" Text="Precio/noche:" Style="{StaticResource EtiquetaResumen}"/>
+                        <TextBlock x:Name="resPrecio" Grid.Row="4" Grid.Column="1" Style="{StaticResource ValorResumen}"/>
+                        <TextBlock Grid.Row="5" Text="Ocupantes:" Style="{StaticResource EtiquetaResumen}"/>
+                        <TextBlock x:Name="resOcupantes" Grid.Row="5" Grid.Column="1" Style="{StaticResource ValorResumen}"/>
+                    </Grid>
+                    <Separator Margin="0,8" Background="{StaticResource BrushCorporativo}"/>
+                    <TextBlock Text="Total estimado" FontWeight="SemiBold"/>
+                    <TextBlock x:Name="resTotal" FontSize="30" FontWeight="Bold" Foreground="{StaticResource BrushCorporativo}"/>
+                    <TextBlock x:Name="resEstado" FontSize="12" Foreground="#444" TextWrapping="Wrap"/>
+                </StackPanel>
+            </Border>
+
+            <Border BorderBrush="{StaticResource BrushCorporativo}" BorderThickness="1" CornerRadius="4"
+                    Padding="14,10" Margin="0,10,0,0" Background="White">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="&#xE946;" FontFamily="Segoe MDL2 Assets" FontSize="15" Margin="0,2,8,0"
+                                   Foreground="{StaticResource BrushCorporativo}"/>
+                        <TextBlock Text="Consejo" FontWeight="SemiBold"/>
+                    </StackPanel>
+                    <TextBlock x:Name="lblConsejo" TextWrapping="Wrap" FontSize="13" Margin="0,4,0,0"
+                               Text="Puedes cambiar de alojamiento o de fechas sin perder los datos del cliente. Pulsa F1 para ver la ayuda de este formulario."/>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+
+        <!-- ================= Barra inferior ================= -->
+        <Grid Grid.Row="1" Grid.ColumnSpan="2" Margin="0,8,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock x:Name="lblLeyenda" Grid.Column="0" Text="* Campos obligatorios" VerticalAlignment="Center"
+                       Margin="3,0" Foreground="#555" TextWrapping="Wrap"/>
+            <!-- IsCancel ya cierra la ventana modal (con el ratón o con Esc): no hace falta un manejador Click,
+                 que la cerraría dos veces y repetiría la pregunta de cambios sin guardar -->
+            <Button x:Name="btnCancelar" Grid.Column="1" MinWidth="120" IsCancel="True"
+                    ToolTip="Cerrar sin guardar (Esc)">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="&#xE711;" Style="{StaticResource IconoBoton}"/>
+                    <TextBlock x:Name="lblCancelar" Text="Cancelar"/>
+                </StackPanel>
+            </Button>
+            <Button x:Name="btnGuardar" Grid.Column="2" MinWidth="160" Style="{StaticResource BotonPrincipal}"
+                    Click="btnGuardar_Click"
+                    ToolTip="Guardar la reserva (se activa cuando todos los campos son correctos)">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="&#xE74E;" Style="{StaticResource IconoBoton}"/>
+                    <TextBlock Text="Guardar reserva"/>
+                </StackPanel>
+            </Button>
+        </Grid>
+    </Grid>
+</Window>

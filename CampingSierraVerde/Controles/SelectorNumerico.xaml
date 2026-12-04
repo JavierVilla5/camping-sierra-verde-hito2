@@ -1,0 +1,31 @@
+<UserControl x:Class="CampingSierraVerde.Controles.SelectorNumerico"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             MinWidth="90">
+
+    <!--
+        Selector numérico (no existe en WPF clásico): un TextBox que solo admite cifras y dos
+        botones para subir y bajar el valor sin teclear. Mantiene el valor entre Minimo y Maximo,
+        así que no se pueden introducir números fuera de rango (prevención de errores, RNF-03).
+        Se usa en los cupos de Actividades y se puede reutilizar en los ocupantes de Reservas.
+    -->
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+        <TextBox x:Name="txtValor" Grid.Column="0" Margin="3,3,0,3" HorizontalContentAlignment="Right"
+                 PreviewTextInput="txtValor_PreviewTextInput" TextChanged="txtValor_TextChanged"
+                 LostFocus="txtValor_LostFocus" PreviewKeyDown="txtValor_PreviewKeyDown"/>
+        <StackPanel Grid.Column="1" Margin="0,3,3,3">
+            <RepeatButton x:Name="btnSubir" Click="btnSubir_Click" Width="22" Height="13" Padding="0"
+                          ToolTip="Aumentar (también con la flecha arriba)" IsTabStop="False">
+                <TextBlock Text="&#xE70E;" FontFamily="Segoe MDL2 Assets" FontSize="8"/>
+            </RepeatButton>
+            <RepeatButton x:Name="btnBajar" Click="btnBajar_Click" Width="22" Height="13" Padding="0"
+                          ToolTip="Disminuir (también con la flecha abajo)" IsTabStop="False">
+                <TextBlock Text="&#xE70D;" FontFamily="Segoe MDL2 Assets" FontSize="8"/>
+            </RepeatButton>
+        </StackPanel>
+    </Grid>
+</UserControl>

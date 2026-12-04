@@ -1,0 +1,205 @@
+<Window x:Class="CampingSierraVerde.Ventanas.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controles="clr-namespace:CampingSierraVerde.Controles"
+        Title="Camping Sierra Verde · Gestión de alojamientos, reservas y actividades"
+        Width="1100" Height="700" MinWidth="1040" MinHeight="640"
+        WindowStartupLocation="CenterScreen"
+        PreviewKeyDown="Window_PreviewKeyDown"
+        Closing="Window_Closing">
+
+    <!--
+        VENTANA PRINCIPAL (boceto 02, estructura fija de todas las pantallas).
+        Cabecera y menu lateral fijos; en el centro, un Frame donde se cargan las paginas
+        (ejemplo CardLayout de Frame + Page). Barra de estado abajo.
+        RF-02, RF-03, RF-04, RNF-01, RNF-02, RNF-04.
+    -->
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="84"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="30"/>
+        </Grid.RowDefinitions>
+
+        <!-- ===== Cabecera: camping, usuario (foto, nombre, ultimo acceso) y Ajustes / Ayuda / Salir ===== -->
+        <Border Grid.Row="0" Background="{StaticResource BrushCorporativo}">
+            <Grid Margin="16,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                    <controles:LogoCamping Width="52" Height="50" Margin="0,0,12,0"
+                                           Foreground="White"
+                                           Background="{StaticResource BrushCorporativo}"/>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="Camping Sierra Verde" FontSize="24" FontWeight="Bold"
+                                   Foreground="{StaticResource BrushTextoSobreOscuro}"/>
+                        <TextBlock Text="Panel de gestión" FontSize="12"
+                                   Foreground="{StaticResource BrushTextoSobreOscuro}"/>
+                    </StackPanel>
+                </StackPanel>
+
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                    <!-- RF-02: foto, nombre y fecha del ultimo acceso agrupados (proximidad) -->
+                    <Ellipse x:Name="ellFoto" Width="48" Height="48" Margin="0,0,10,0"
+                             Stroke="White" StrokeThickness="2"
+                             ToolTip="Foto de perfil de la persona que ha iniciado sesión"/>
+                    <StackPanel VerticalAlignment="Center" Margin="0,0,24,0">
+                        <TextBlock x:Name="lblNombreUsuario" FontWeight="Bold"
+                                   Foreground="{StaticResource BrushTextoSobreOscuro}"/>
+                        <TextBlock x:Name="lblUltimoAcceso" FontSize="12"
+                                   Foreground="{StaticResource BrushTextoSobreOscuro}"/>
+                    </StackPanel>
+
+                    <!-- Siempre visibles y en la misma posicion en todas las pantallas -->
+                    <Button x:Name="btnAjustes" Style="{StaticResource BotonCabecera}"
+                            ToolTip="Preferencias de la aplicación" Click="btnAjustes_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE713;" FontFamily="Segoe MDL2 Assets" FontSize="16" Margin="0,0,8,0"
+                                       VerticalAlignment="Center"/>
+                            <TextBlock Text="Ajustes" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="btnAyuda" Style="{StaticResource BotonCabecera}"
+                            ToolTip="Ayuda de esta pantalla (F1)" Click="btnAyuda_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE897;" FontFamily="Segoe MDL2 Assets" FontSize="16" Margin="0,0,8,0"
+                                       VerticalAlignment="Center"/>
+                            <TextBlock Text="Ayuda" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="btnSalir" Style="{StaticResource BotonCabecera}"
+                            ToolTip="Salir de la aplicación" Click="btnSalir_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE7E8;" FontFamily="Segoe MDL2 Assets" FontSize="16" Margin="0,0,8,0"
+                                       VerticalAlignment="Center"/>
+                            <TextBlock Text="Salir" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- ===== Cuerpo: menu lateral + contenido ===== -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="210"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Menu lateral: icono + texto, seccion activa resaltada -->
+            <Border Grid.Column="0" Background="{StaticResource BrushFondoMenu}">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0" Margin="0,8,0,0">
+                        <RadioButton x:Name="rbInicio" Style="{StaticResource BotonMenu}" GroupName="menu" Tag="0"
+                                     ToolTip="Resumen del día (Ctrl+1)" Checked="Menu_Checked">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE80F;" FontFamily="Segoe MDL2 Assets" FontSize="18" Width="28"/>
+                                <TextBlock Text="Inicio"/>
+                            </StackPanel>
+                        </RadioButton>
+                        <RadioButton x:Name="rbAlojamientos" Style="{StaticResource BotonMenu}" GroupName="menu" Tag="1"
+                                     ToolTip="Parcelas y bungalows (Ctrl+2)" Checked="Menu_Checked">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE707;" FontFamily="Segoe MDL2 Assets" FontSize="18" Width="28"/>
+                                <TextBlock Text="Alojamientos"/>
+                            </StackPanel>
+                        </RadioButton>
+                        <RadioButton x:Name="rbReservas" Style="{StaticResource BotonMenu}" GroupName="menu" Tag="2"
+                                     ToolTip="Reservas y estancias (Ctrl+3)" Checked="Menu_Checked">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE787;" FontFamily="Segoe MDL2 Assets" FontSize="18" Width="28"/>
+                                <TextBlock Text="Reservas"/>
+                            </StackPanel>
+                        </RadioButton>
+                        <RadioButton x:Name="rbMonitores" Style="{StaticResource BotonMenu}" GroupName="menu" Tag="3"
+                                     ToolTip="Monitores y guías de la temporada (Ctrl+4)" Checked="Menu_Checked">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE716;" FontFamily="Segoe MDL2 Assets" FontSize="18" Width="28"/>
+                                <TextBlock Text="Monitores"/>
+                            </StackPanel>
+                        </RadioButton>
+                        <RadioButton x:Name="rbActividades" Style="{StaticResource BotonMenu}" GroupName="menu" Tag="4"
+                                     ToolTip="Actividades del camping (Ctrl+5)" Checked="Menu_Checked">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE726;" FontFamily="Segoe MDL2 Assets" FontSize="18" Width="28"/>
+                                <TextBlock Text="Actividades"/>
+                            </StackPanel>
+                        </RadioButton>
+                    </StackPanel>
+
+                    <TextBlock Grid.Row="1" Margin="12,0,8,10" FontSize="11" TextWrapping="Wrap"
+                               Text="Atajos: Ctrl+1 … Ctrl+5&#x0A;F1: ayuda de la pantalla"/>
+                </Grid>
+            </Border>
+
+            <!-- Migas de pan + pagina de la seccion activa -->
+            <Grid Grid.Column="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <TextBlock x:Name="tbMigas" Grid.Row="0" Margin="16,10,16,0"/>
+                <Frame x:Name="pnlContenido" Grid.Row="1" NavigationUIVisibility="Hidden" Margin="8"
+                       Navigating="pnlContenido_Navigating"/>
+
+                <!-- Notificación de éxito no modal (boceto 09): verde, con icono y texto, se cierra sola
+                     a los 5 segundos y puede ofrecer «Deshacer». Flota sobre la página sin bloquearla. -->
+                <!-- Por encima de la barra de acciones de las páginas, para no taparla; con el ratón encima
+                     se detiene la cuenta atrás y da tiempo a leerla y a pulsar «Deshacer» -->
+                <Border x:Name="pnlNotificacion" Grid.Row="1" VerticalAlignment="Bottom" HorizontalAlignment="Center"
+                        Margin="0,0,0,64" MinWidth="380" MaxWidth="620" CornerRadius="4" Background="White"
+                        BorderBrush="{StaticResource BrushLibre}" BorderThickness="2" Visibility="Collapsed"
+                        MouseEnter="pnlNotificacion_MouseEnter" MouseLeave="pnlNotificacion_MouseLeave">
+                    <Border.Effect>
+                        <DropShadowEffect BlurRadius="10" ShadowDepth="2" Opacity="0.3"/>
+                    </Border.Effect>
+                    <Grid>
+                        <!-- Fondo verde claro: el verde del código de colores con transparencia -->
+                        <Border Background="{StaticResource BrushLibre}" Opacity="0.12" CornerRadius="3"/>
+                        <Grid Margin="14,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="&#xE73E;" FontFamily="Segoe MDL2 Assets" FontSize="22"
+                                       Foreground="{StaticResource BrushLibre}" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                <TextBlock x:Name="lblNotificacion" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                                <TextBlock Text="Se cierra sola a los 5 segundos" FontSize="12" Foreground="#555"/>
+                            </StackPanel>
+                            <TextBlock x:Name="tbDeshacer" Grid.Column="2" VerticalAlignment="Center" Margin="16,0,8,0">
+                                <Hyperlink x:Name="lnkDeshacer" Click="lnkDeshacer_Click"
+                                           ToolTip="Anular lo que se acaba de guardar">Deshacer</Hyperlink>
+                            </TextBlock>
+                            <Button x:Name="btnCerrarNotificacion" Grid.Column="3" MinHeight="0" Padding="4" Margin="0"
+                                    Background="Transparent" BorderThickness="0" VerticalAlignment="Center"
+                                    Click="btnCerrarNotificacion_Click" ToolTip="Cerrar la notificación">
+                                <TextBlock Text="&#xE711;" FontFamily="Segoe MDL2 Assets" FontSize="10"/>
+                            </Button>
+                        </Grid>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Grid>
+
+        <!-- ===== Barra de estado: mensaje a la izquierda, fecha y hora a la derecha ===== -->
+        <Border Grid.Row="2" Background="{StaticResource BrushFondoMenu}"
+                BorderBrush="{StaticResource BrushCorporativo}" BorderThickness="0,1,0,0">
+            <Grid Margin="12,0">
+                <TextBlock x:Name="lblEstado" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="12"/>
+                <TextBlock x:Name="lblFechaHora" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="12"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

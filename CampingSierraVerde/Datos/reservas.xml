@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Reservas de prueba. Las fechas son RELATIVAS A HOY para que la aplicación siempre tenga llegadas,
+    salidas y estancias en curso, sea cual sea el día en que se ejecute (el día de la defensa incluido):
+        DesdeHoy = días desde hoy hasta la entrada (negativo = ya entró), Noches = duración de la estancia.
+        Salida = entrada + noches.
+    Alojamiento = código del alojamiento. Estado: Confirmada, PendienteDePago, EnCurso, Finalizada o Cancelada.
+    Los titulares y los códigos de reserva (R-0139 a R-0145) siguen los bocetos 02 y 05.
+    Escenario de hoy: 6 llegadas (R-0140 a R-0145) y 4 salidas (R-0136, R-0137, R-0138 y R-0139).
+    Reglas de coherencia (se comprueban al validar): ocupantes <= capacidad, noches >= estancia mínima,
+    y sin solapes entre reservas no canceladas del mismo alojamiento.
+-->
+<Reservas>
+    <!-- Pasadas -->
+    <Reserva Codigo="R-0131" Alojamiento="P02" DesdeHoy="-6" Noches="4" Titular="Mario Gómez Ruiz"
+             Telefonos="611 204 118" Email="mario.gomez@example.com" Ocupantes="2" Solicitudes=""
+             HoraLlegada="17:00" HoraSalida="12:00" Estado="Finalizada"/>
+    <Reserva Codigo="R-0139" Alojamiento="B3" DesdeHoy="-3" Noches="3" Titular="Familia Navarro"
+             Telefonos="622 480 391" Email="" Ocupantes="4" Solicitudes="Cuna para el bebé"
+             HoraLlegada="16:00" HoraSalida="11:00" Estado="Finalizada"/>
+
+    <!-- En curso (las tres primeras salen hoy) -->
+    <Reserva Codigo="R-0136" Alojamiento="P01" DesdeHoy="-3" Noches="3" Titular="Sofía Prieto Gil"
+             Telefonos="633 017 552" Email="sofia.prieto@example.com" Ocupantes="3" Solicitudes=""
+             HoraLlegada="15:00" HoraSalida="12:00" Estado="EnCurso"/>
+    <Reserva Codigo="R-0137" Alojamiento="P04" DesdeHoy="-4" Noches="4" Titular="Raúl Gil Moreno"
+             Telefonos="644 902 736" Email="" Ocupantes="2" Solicitudes=""
+             HoraLlegada="18:00" HoraSalida="11:30" Estado="EnCurso"/>
+    <Reserva Codigo="R-0138" Alojamiento="P05" DesdeHoy="-2" Noches="2" Titular="Carmen Vidal Pons"
+             Telefonos="655 318 204" Email="carmen.vidal@example.com" Ocupantes="2" Solicitudes="Toma de agua cerca de la autocaravana"
+             HoraLlegada="14:30" HoraSalida="12:00" Estado="EnCurso"/>
+    <Reserva Codigo="R-0146" Alojamiento="B4" DesdeHoy="-2" Noches="5" Titular="Diego Marín Soto"
+             Telefonos="666 120 845" Email="diego.marin@example.com" Ocupantes="3" Solicitudes=""
+             HoraLlegada="16:30" HoraSalida="12:00" Estado="EnCurso"/>
+
+    <!-- Llegadas de hoy (boceto 02: Próximas llegadas) -->
+    <Reserva Codigo="R-0143" Alojamiento="B2" DesdeHoy="0" Noches="3" Titular="Marta García López"
+             Telefonos="612 345 678" Email="marta.garcia@example.com" Ocupantes="4" Solicitudes="Cuna para el bebé"
+             HoraLlegada="16:00" HoraSalida="12:00" Estado="Confirmada"/>
+    <Reserva Codigo="R-0141" Alojamiento="P07" DesdeHoy="0" Noches="2" Titular="Pedro Sanz Prieto"
+             Telefonos="655 908 070" Email="" Ocupantes="2" Solicitudes=""
+             HoraLlegada="16:30" HoraSalida="12:00" Estado="Confirmada"/>
+    <Reserva Codigo="R-0142" Alojamiento="B5" DesdeHoy="0" Noches="4" Titular="Familia Ortega"
+             Telefonos="699 112 233" Email="familia.ortega@example.com" Ocupantes="5" Solicitudes="Acceso sin escalones para una persona con movilidad reducida"
+             HoraLlegada="17:00" HoraSalida="11:00" Estado="PendienteDePago"/>
+    <Reserva Codigo="R-0140" Alojamiento="P15" DesdeHoy="0" Noches="6" Titular="Lucía Ferrer Soto"
+             Telefonos="644 300 111" Email="lucia.ferrer@example.com" Ocupantes="3" Solicitudes=""
+             HoraLlegada="18:15" HoraSalida="12:00" Estado="Confirmada"/>
+    <Reserva Codigo="R-0144" Alojamiento="P03" DesdeHoy="0" Noches="3" Titular="Hugo Blanco Lara"
+             Telefonos="677 445 009" Email="" Ocupantes="2" Solicitudes="Llegada tardía"
+             HoraLlegada="19:00" HoraSalida="12:00" Estado="Confirmada"/>
+    <Reserva Codigo="R-0145" Alojamiento="B1" DesdeHoy="0" Noches="4" Titular="Ana Rivas Cano"
+             Telefonos="611 222 333" Email="ana.rivas@example.com" Ocupantes="2" Solicitudes=""
+             HoraLlegada="20:00" HoraSalida="12:00" Estado="Confirmada"/>
+
+    <!-- Futuras -->
+    <Reserva Codigo="R-0148" Alojamiento="P02" DesdeHoy="2" Noches="5" Titular="Familia Lozano"
+             Telefonos="688 731 560" Email="" Ocupantes="4" Solicitudes=""
+             HoraLlegada="16:00" HoraSalida="12:00" Estado="PendienteDePago"/>
+    <Reserva Codigo="R-0147" Alojamiento="B2" DesdeHoy="3" Noches="4" Titular="Irene Campos Vega"
+             Telefonos="699 804 127" Email="irene.campos@example.com" Ocupantes="2" Solicitudes="Late check-in"
+             HoraLlegada="21:00" HoraSalida="12:00" Estado="Confirmada"/>
+    <Reserva Codigo="R-0150" Alojamiento="B1" DesdeHoy="6" Noches="7" Titular="Tomás Ibáñez Gil"
+             Telefonos="610 556 342" Email="tomas.ibanez@example.com" Ocupantes="2" Solicitudes=""
+             HoraLlegada="17:30" HoraSalida="11:00" Estado="Confirmada"/>
+
+    <!-- Cancelada (no bloquea el alojamiento) -->
+    <Reserva Codigo="R-0149" Alojamiento="B5" DesdeHoy="10" Noches="3" Titular="Elena Ruiz Cruz"
+             Telefonos="622 913 478" Email="elena.ruiz@example.com" Ocupantes="2" Solicitudes=""
+             HoraLlegada="16:00" HoraSalida="12:00" Estado="Cancelada"/>
+</Reservas>

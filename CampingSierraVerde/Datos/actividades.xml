@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Actividades de verano (datos de prueba).
+    Monitores: códigos de monitores.xml separados por punto y coma. Dias: separados por punto y coma.
+    Destinatarios: Adultos, Ninos o Todos. Importes con punto decimal (euros).
+    Coherencia: cada monitor asignado debe estar disponible los días de la actividad (se comprueba al validar).
+    La actividad «Yoga infantil» no alcanza el cupo mínimo a propósito (boceto 02: «faltan 2 inscritos»).
+-->
+<Actividades>
+    <Actividad Nombre="Yoga infantil" Monitores="M01" Dias="Lunes;Miércoles;Viernes"
+               HoraInicio="10:00" HoraFin="11:00" CupoMinimo="4" CupoMaximo="12" Inscritos="2"
+               Destinatarios="Ninos" PrecioHora="8.00" PrecioMes="60.00" Zona="Zona de juegos"
+               Descripcion="Sesiones de yoga adaptadas a niños: posturas sencillas, respiración y relajación en forma de juego."
+               Material="Esterillas (las aporta el camping) y ropa cómoda"/>
+    <Actividad Nombre="Senderismo guiado" Monitores="M02" Dias="Sábado;Domingo"
+               HoraInicio="09:00" HoraFin="13:00" CupoMinimo="6" CupoMaximo="15" Inscritos="11"
+               Destinatarios="Todos" PrecioHora="6.00" PrecioMes="40.00" Zona="Sendero del río"
+               Descripcion="Ruta guiada de dificultad baja por el sendero del río, con paradas para observar la fauna y la flora."
+               Material="Calzado de montaña, gorra y botella de agua"/>
+    <Actividad Nombre="Natación de iniciación" Monitores="M03" Dias="Lunes;Martes;Miércoles;Jueves;Viernes"
+               HoraInicio="11:30" HoraFin="12:30" CupoMinimo="5" CupoMaximo="10" Inscritos="8"
+               Destinatarios="Ninos" PrecioHora="9.00" PrecioMes="70.00" Zona="Piscina"
+               Descripcion="Clases en grupo reducido para perder el miedo al agua y aprender los primeros estilos."
+               Material="Bañador, gorro de baño y toalla"/>
+    <Actividad Nombre="Aquagym" Monitores="M04" Dias="Martes;Jueves"
+               HoraInicio="19:00" HoraFin="20:00" CupoMinimo="6" CupoMaximo="20" Inscritos="14"
+               Destinatarios="Adultos" PrecioHora="7.00" PrecioMes="50.00" Zona="Piscina"
+               Descripcion="Gimnasia suave en el agua, con música, para trabajar movilidad y tono muscular."
+               Material="Bañador y toalla"/>
+    <Actividad Nombre="Tiro con arco" Monitores="M05" Dias="Miércoles;Viernes"
+               HoraInicio="17:00" HoraFin="18:30" CupoMinimo="4" CupoMaximo="8" Inscritos="8"
+               Destinatarios="Todos" PrecioHora="10.00" PrecioMes="75.00" Zona="Pradera"
+               Descripcion="Iniciación al tiro con arco con material homologado y normas de seguridad. Cupo completo."
+               Material="El material lo aporta el camping; ropa deportiva"/>
+    <Actividad Nombre="Taller de manualidades" Monitores="M01;M04" Dias="Lunes;Martes;Miércoles"
+               HoraInicio="17:00" HoraFin="18:00" CupoMinimo="5" CupoMaximo="15" Inscritos="6"
+               Destinatarios="Ninos" PrecioHora="5.00" PrecioMes="35.00" Zona="Sala polivalente"
+               Descripcion="Taller creativo con materiales naturales y reciclados: pulseras, marcos, pintura de piedras…"
+               Material="Todo el material está incluido"/>
+</Actividades>
