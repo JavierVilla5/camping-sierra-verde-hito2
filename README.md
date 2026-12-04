@@ -19,3 +19,7 @@ Está hecho en WPF con C# y .NET Framework 4.7.2. Los datos son de prueba y los 
 - Abrir la ayuda con F1.
 
 Hay más detalles en `leeme.txt`.
+
+## Bocetos del Hito 1
+
+En `bocetos/png/` están las diez pantallas hechas con Balsamiq y en `bocetos/bmml/` sus archivos editables.

@@ -1,0 +1,172 @@
+<mockup version="1.0" skin="sketch" fontFace="Balsamiq Sans" measuredW="1660" measuredH="800" mockupW="1660" mockupH="800">
+  <controls>
+    <control controlID="0" controlTypeID="com.balsamiq.mockups::TitleWindow" x="0" y="0" w="1280" h="800" measuredW="450" measuredH="400" zOrder="0" locked="false" isInGroup="-1">
+      <controlProperties>
+        <text>Camping%20Sierra%20Verde%20%B7%20Acceso</text>
+      </controlProperties>
+    </control>
+    <control controlID="1" controlTypeID="com.balsamiq.mockups::Canvas" x="0" y="30" w="1280" h="770" measuredW="100" measuredH="70" zOrder="1" locked="false" isInGroup="-1">
+      <controlProperties>
+        <color>2046559</color>
+      </controlProperties>
+    </control>
+    <control controlID="2" controlTypeID="com.balsamiq.mockups::Canvas" x="440" y="150" w="400" h="500" measuredW="100" measuredH="70" zOrder="2" locked="false" isInGroup="-1">
+      <controlProperties>
+        <color>16777215</color>
+      </controlProperties>
+    </control>
+    <control controlID="3" controlTypeID="com.balsamiq.mockups::Image" x="595" y="170" w="90" h="80" measuredW="77" measuredH="79" zOrder="3" locked="false" isInGroup="-1"/>
+    <control controlID="4" controlTypeID="com.balsamiq.mockups::Label" x="470" y="260" w="340" h="-1" measuredW="249" measuredH="31" zOrder="4" locked="false" isInGroup="-1">
+      <controlProperties>
+        <align>center</align>
+        <bold>true</bold>
+        <size>24</size>
+        <text>Camping%20Sierra%20Verde</text>
+      </controlProperties>
+    </control>
+    <control controlID="5" controlTypeID="com.balsamiq.mockups::Label" x="470" y="295" w="340" h="-1" measuredW="173" measuredH="21" zOrder="5" locked="false" isInGroup="-1">
+      <controlProperties>
+        <align>center</align>
+        <text>Acceso%20al%20sistema%20de%20gesti%F3n</text>
+      </controlProperties>
+    </control>
+    <control controlID="6" controlTypeID="com.balsamiq.mockups::Label" x="480" y="335" w="-1" h="-1" measuredW="45" measuredH="21" zOrder="6" locked="false" isInGroup="-1">
+      <controlProperties>
+        <text>Usuario</text>
+      </controlProperties>
+    </control>
+    <control controlID="7" controlTypeID="com.balsamiq.mockups::Icon" x="480" y="358" w="24" h="24" measuredW="24" measuredH="24" zOrder="7" locked="false" isInGroup="-1">
+      <controlProperties>
+        <icon>UserIcon%7Csmall</icon>
+      </controlProperties>
+    </control>
+    <control controlID="8" controlTypeID="com.balsamiq.mockups::TextInput" x="510" y="355" w="300" h="30" measuredW="54" measuredH="27" zOrder="8" locked="false" isInGroup="-1">
+      <controlProperties>
+        <text>lmartin</text>
+      </controlProperties>
+    </control>
+    <control controlID="9" controlTypeID="com.balsamiq.mockups::Label" x="480" y="395" w="-1" h="-1" measuredW="67" measuredH="21" zOrder="9" locked="false" isInGroup="-1">
+      <controlProperties>
+        <text>Contrase%F1a</text>
+      </controlProperties>
+    </control>
+    <control controlID="10" controlTypeID="com.balsamiq.mockups::Icon" x="480" y="418" w="24" h="24" measuredW="24" measuredH="24" zOrder="10" locked="false" isInGroup="-1">
+      <controlProperties>
+        <icon>LockIcon%7Csmall</icon>
+      </controlProperties>
+    </control>
+    <control controlID="11" controlTypeID="com.balsamiq.mockups::TextInput" x="510" y="415" w="300" h="30" measuredW="55" measuredH="27" zOrder="11" locked="false" isInGroup="-1">
+      <controlProperties>
+        <text>********</text>
+      </controlProperties>
+    </control>
+    <control controlID="12" controlTypeID="com.balsamiq.mockups::CheckBox" x="510" y="452" w="200" h="22" measuredW="133" measuredH="22" zOrder="12" locked="false" isInGroup="-1">
+      <controlProperties>
+        <text>Mostrar%20contrase%F1a</text>
+      </controlProperties>
+    </control>
+    <control controlID="13" controlTypeID="com.balsamiq.mockups::Icon" x="480" y="482" w="16" h="16" measuredW="16" measuredH="16" zOrder="13" locked="false" isInGroup="-1">
+      <controlProperties>
+        <icon>AlertIcon%7Cxsmall</icon>
+      </controlProperties>
+    </control>
+    <control controlID="14" controlTypeID="com.balsamiq.mockups::Label" x="500" y="480" w="-1" h="-1" measuredW="212" measuredH="21" zOrder="14" locked="false" isInGroup="-1">
+      <controlProperties>
+        <bold>true</bold>
+        <color>13840175</color>
+        <text>Usuario%20o%20contrase%F1a%20incorrectos.</text>
+      </controlProperties>
+    </control>
+    <control controlID="15" controlTypeID="com.balsamiq.mockups::Label" x="500" y="498" w="-1" h="-1" measuredW="247" measuredH="20" zOrder="15" locked="false" isInGroup="-1">
+      <controlProperties>
+        <color>13840175</color>
+        <size>12</size>
+        <text>Comprueba%20los%20datos%20%28te%20quedan%202%20intentos%29.</text>
+      </controlProperties>
+    </control>
+    <control controlID="16" controlTypeID="com.balsamiq.mockups::Label" x="480" y="520" w="-1" h="-1" measuredW="139" measuredH="20" zOrder="16" locked="false" isInGroup="-1">
+      <controlProperties>
+        <size>12</size>
+        <text>Bloq%20May%FAs%20est%E1%20activado</text>
+      </controlProperties>
+    </control>
+    <control controlID="17" controlTypeID="com.balsamiq.mockups::Button" x="480" y="550" w="330" h="38" measuredW="87" measuredH="27" zOrder="17" locked="false" isInGroup="-1">
+      <controlProperties>
+        <bold>true</bold>
+        <color>40463</color>
+        <href>02_Inicio.bmml</href>
+        <icon>ForwardIcon%7Csmall</icon>
+        <map>%3Carea%20shape%3D%22rect%22%20coords%3D%22480%2C550%2C810%2C588%22%20href%3D%2202_Inicio%22%20alt%3D%2202_Inicio%22%20id%3D%2217%22/%3E</map>
+        <text>Entrar</text>
+      </controlProperties>
+    </control>
+    <control controlID="18" controlTypeID="com.balsamiq.mockups::Link" x="480" y="600" w="220" h="24" measuredW="171" measuredH="19" zOrder="18" locked="false" isInGroup="-1">
+      <controlProperties>
+        <href>10_Ayuda_AcercaDe_Preferencias.bmml</href>
+        <map>%3Carea%20shape%3D%22rect%22%20coords%3D%22480%2C600%2C700%2C624%22%20href%3D%2210_Ayuda_AcercaDe_Preferencias%22%20alt%3D%2210_Ayuda_AcercaDe_Preferencias%22%20id%3D%2218%22/%3E</map>
+        <text>%BFHas%20olvidado%20la%20contrase%F1a%3F</text>
+      </controlProperties>
+    </control>
+    <control controlID="19" controlTypeID="com.balsamiq.mockups::HelpButton" x="795" y="600" w="24" h="24" measuredW="18" measuredH="18" zOrder="19" locked="false" isInGroup="-1">
+      <controlProperties>
+        <href>10_Ayuda_AcercaDe_Preferencias.bmml</href>
+        <map>%3Carea%20shape%3D%22rect%22%20coords%3D%22795%2C600%2C819%2C624%22%20href%3D%2210_Ayuda_AcercaDe_Preferencias%22%20alt%3D%2210_Ayuda_AcercaDe_Preferencias%22%20id%3D%2219%22/%3E</map>
+        <text>%3F</text>
+      </controlProperties>
+    </control>
+    <control controlID="20" controlTypeID="com.balsamiq.mockups::Label" x="500" y="760" w="380" h="-1" measuredW="323" measuredH="20" zOrder="20" locked="false" isInGroup="-1">
+      <controlProperties>
+        <align>center</align>
+        <color>16777215</color>
+        <size>12</size>
+        <text>Prototipo%20v0.1%20%B7%20Pulsa%20F1%20para%20obtener%20ayuda%20%B7%20Intro%20%3D%20Entrar</text>
+      </controlProperties>
+    </control>
+    <control controlID="21" controlTypeID="com.balsamiq.mockups::Tooltip" x="830" y="352" w="390" h="30" measuredW="355" measuredH="0" zOrder="21" locked="false" isInGroup="-1">
+      <controlProperties>
+        <text>Tu%20usuario%3A%20inicial%20del%20nombre%20+%20primer%20apellido</text>
+      </controlProperties>
+    </control>
+    <control controlID="22" controlTypeID="com.balsamiq.mockups::CallOut" x="405" y="150" w="30" h="30" measuredW="38" measuredH="40" zOrder="22" locked="false" isInGroup="-1">
+      <controlProperties>
+        <color>16774557</color>
+        <text>1</text>
+      </controlProperties>
+    </control>
+    <control controlID="23" controlTypeID="com.balsamiq.mockups::CallOut" x="445" y="345" w="30" h="30" measuredW="36" measuredH="37" zOrder="23" locked="false" isInGroup="-1">
+      <controlProperties>
+        <color>16774557</color>
+        <text>2</text>
+      </controlProperties>
+    </control>
+    <control controlID="24" controlTypeID="com.balsamiq.mockups::CallOut" x="820" y="480" w="30" h="30" measuredW="39" measuredH="39" zOrder="24" locked="false" isInGroup="-1">
+      <controlProperties>
+        <color>16774557</color>
+        <text>3</text>
+      </controlProperties>
+    </control>
+    <control controlID="25" controlTypeID="com.balsamiq.mockups::CallOut" x="820" y="553" w="30" h="30" measuredW="45" measuredH="40" zOrder="25" locked="false" isInGroup="-1">
+      <controlProperties>
+        <color>16774557</color>
+        <text>4</text>
+      </controlProperties>
+    </control>
+    <control controlID="26" controlTypeID="com.balsamiq.mockups::CallOut" x="715" y="452" w="30" h="30" measuredW="37" measuredH="39" zOrder="26" locked="false" isInGroup="-1">
+      <controlProperties>
+        <color>16774557</color>
+        <text>5</text>
+      </controlProperties>
+    </control>
+    <control controlID="27" controlTypeID="com.balsamiq.mockups::CallOut" x="1228" y="352" w="30" h="30" measuredW="34" measuredH="39" zOrder="27" locked="false" isInGroup="-1">
+      <controlProperties>
+        <color>16774557</color>
+        <text>6</text>
+      </controlProperties>
+    </control>
+    <control controlID="28" controlTypeID="com.balsamiq.mockups::StickyNote" x="1300" y="10" w="360" h="780" measuredW="109" measuredH="123" zOrder="28" locked="false" isInGroup="-1">
+      <controlProperties>
+        <text>*01%20%B7%20Login*%0A%0A1.%20Figura/fondo%3A%20el%20panel%20blanco%20destaca%20sobre%20el%20fondo%20azul%20oscuro%20y%20centra%20la%20atenci%F3n%20en%20la%20%FAnica%20tarea%20posible.%0A%0A2.%20Iconos%20junto%20a%20los%20campos%20%28usuario%2C%20candado%29%3A%20reconocer%20es%20m%E1s%20f%E1cil%20que%20recordar.%0A%0A3.%20Mensaje%20de%20error%20junto%20al%20punto%20donde%20mira%20el%20usuario%2C%20en%20rojo%20+%20icono%20+%20texto%20%28c%F3digo%20redundante%2C%20apto%20para%20daltonismo%29.%20El%20rojo%20se%20reserva%20solo%20para%20errores.%0A%0A4.%20Bot%F3n%20principal%20destacado%20%28efecto%20Von%20Restorff%29%20y%20accesible%20con%20Intro.%0A%0A5.%20Mostrar%20contrase%F1a%20y%20aviso%20de%20Bloq%20May%FAs%3A%20prevenci%F3n%20de%20errores.%0A%0A6.%20Tooltip%20de%20ayuda%20contextual%20sobre%20el%20formato%20del%20usuario.</text>
+      </controlProperties>
+    </control>
+  </controls>
+</mockup>

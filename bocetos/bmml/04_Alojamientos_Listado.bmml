@@ -1,0 +1,415 @@
+<mockup version="1.0" skin="sketch" fontFace="Balsamiq Sans" measuredW="1660" measuredH="800" mockupW="1660" mockupH="800">
+  <controls>
+    <control controlID="0" controlTypeID="com.balsamiq.mockups::TitleWindow" x="0" y="0" w="1280" h="800" measuredW="450" measuredH="400" zOrder="0" locked="false" isInGroup="-1">
+      <controlProperties>
+        <text>Camping%20Sierra%20Verde%20%B7%20Gesti%F3n%20de%20alojamientos%2C%20reservas%20y%20actividades</text>
+      </controlProperties>
+    </control>
+    <control controlID="1" controlTypeID="com.balsamiq.mockups::Canvas" x="0" y="30" w="1280" h="70" measuredW="100" measuredH="70" zOrder="1" locked="false" isInGroup="-1">
+      <controlProperties>
+        <color>2046559</color>
+      </controlProperties>
+    </control>
+    <control controlID="2" controlTypeID="com.balsamiq.mockups::Image" x="15" y="38" w="54" h="54" measuredW="77" measuredH="79" zOrder="2" locked="false" isInGroup="-1"/>
+    <control controlID="3" controlTypeID="com.balsamiq.mockups::Label" x="80" y="42" w="-1" h="-1" measuredW="228" measuredH="29" zOrder="3" locked="false" isInGroup="-1">
+      <controlProperties>
+        <bold>true</bold>
+        <color>16777215</color>
+        <size>22</size>
+        <text>Camping%20Sierra%20Verde</text>
+      </controlProperties>
+    </control>
+    <control controlID="4" controlTypeID="com.balsamiq.mockups::Label" x="80" y="70" w="-1" h="-1" measuredW="94" measuredH="20" zOrder="4" locked="false" isInGroup="-1">
+      <controlProperties>
+        <color>16777215</color>
+        <size>12</size>
+        <text>Panel%20de%20gesti%F3n</text>
+      </controlProperties>
+    </control>
+    <control controlID="5" controlTypeID="com.balsamiq.mockups::Image" x="712" y="38" w="54" h="54" measuredW="77" measuredH="79" zOrder="5" locked="false" isInGroup="-1"/>
+    <control controlID="6" controlTypeID="com.balsamiq.mockups::Label" x="774" y="44" w="-1" h="-1" measuredW="113" measuredH="21" zOrder="6" locked="false" isInGroup="-1">
+      <controlProperties>
+        <bold>true</bold>
+        <color>16777215</color>
+        <text>Laura%20Mart%EDn%20Ruiz</text>
+      </controlProperties>
+    </control>
+    <control controlID="7" controlTypeID="com.balsamiq.mockups::Label" x="774" y="66" w="-1" h="-1" measuredW="189" measuredH="20" zOrder="7" locked="false" isInGroup="-1">
+      <controlProperties>
+        <color>16777215</color>
+        <size>12</size>
+        <text>%DAltimo%20acceso%3A%2019/10/2026%20%B7%2018%3A42</text>
+      </controlProperties>
+    </control>
+    <control controlID="8" controlTypeID="com.balsamiq.mockups::Button" x="972" y="50" w="98" h="30" measuredW="94" measuredH="27" zOrder="8" locked="false" isInGroup="-1">
+      <controlProperties>
+        <href>10_Ayuda_AcercaDe_Preferencias.bmml</href>
+        <icon>GearIcon%7Csmall</icon>
+        <map>%3Carea%20shape%3D%22rect%22%20coords%3D%22972%2C50%2C1070%2C80%22%20href%3D%2210_Ayuda_AcercaDe_Preferencias%22%20alt%3D%2210_Ayuda_AcercaDe_Preferencias%22%20id%3D%228%22/%3E</map>
+        <text>Ajustes</text>
+      </controlProperties>
+    </control>
+    <control controlID="9" controlTypeID="com.balsamiq.mockups::Button" x="1074" y="50" w="98" h="30" measuredW="86" measuredH="27" zOrder="9" locked="false" isInGroup="-1">
+      <controlProperties>
+        <href>10_Ayuda_AcercaDe_Preferencias.bmml</href>
+        <icon>HelpIcon%7Csmall</icon>
+        <map>%3Carea%20shape%3D%22rect%22%20coords%3D%221074%2C50%2C1172%2C80%22%20href%3D%2210_Ayuda_AcercaDe_Preferencias%22%20alt%3D%2210_Ayuda_AcercaDe_Preferencias%22%20id%3D%229%22/%3E</map>
+        <text>Ayuda</text>
+      </controlProperties>
+    </control>
+    <control controlID="10" controlTypeID="com.balsamiq.mockups::Button" x="1176" y="50" w="96" h="30" measuredW="76" measuredH="27" zOrder="10" locked="false" isInGroup="-1">
+      <controlProperties>
+        <href>09_Dialogos.bmml</href>
+        <icon>PowerIcon%7Csmall</icon>
+        <map>%3Carea%20shape%3D%22rect%22%20coords%3D%221176%2C50%2C1272%2C80%22%20href%3D%2209_Dialogos%22%20alt%3D%2209_Dialogos%22%20id%3D%2210%22/%3E</map>
+        <text>Salir</text>
+      </controlProperties>
+    </control>
+    <control controlID="11" controlTypeID="com.balsamiq.mockups::Canvas" x="0" y="100" w="200" h="675" measuredW="100" measuredH="70" zOrder="11" locked="false" isInGroup="-1">
+      <controlProperties>
+        <color>15658734</color>
+      </controlProperties>
+    </control>
+    <control controlID="12" controlTypeID="com.balsamiq.mockups::Button" x="10" y="115" w="180" h="46" measuredW="80" measuredH="27" zOrder="12" locked="false" isInGroup="-1">
+      <controlProperties>
+        <href>02_Inicio.bmml</href>
+        <icon>HomeIcon%7Csmall</icon>
+        <map>%3Carea%20shape%3D%22rect%22%20coords%3D%2210%2C115%2C190%2C161%22%20href%3D%2202_Inicio%22%20alt%3D%2202_Inicio%22%20id%3D%2212%22/%3E</map>
+        <text>Inicio</text>
+      </controlProperties>
+    </control>
+    <control controlID="13" controlTypeID="com.balsamiq.mockups::Button" x="10" y="171" w="180" h="46" measuredW="132" measuredH="27" zOrder="13" locked="false" isInGroup="-1">
+      <controlProperties>
+        <bold>true</bold>
+        <color>2046559</color>
+        <href>03_Alojamientos_Plano.bmml</href>
+        <icon>GeoLocationIcon%7Csmall</icon>
+        <map>%3Carea%20shape%3D%22rect%22%20coords%3D%2210%2C171%2C190%2C217%22%20href%3D%2203_Alojamientos_Plano%22%20alt%3D%2203_Alojamientos_Plano%22%20id%3D%2213%22/%3E</map>
+        <text>Alojamientos</text>
+      </controlProperties>
+    </control>
+    <control controlID="14" controlTypeID="com.balsamiq.mockups::Button" x="10" y="227" w="180" h="46" measuredW="103" measuredH="27" zOrder="14" locked="false" isInGroup="-1">
+      <controlProperties>
+        <href>05_Reservas.bmml</href>
+        <icon>CalendarIcon%7Csmall</icon>
+        <map>%3Carea%20shape%3D%22rect%22%20coords%3D%2210%2C227%2C190%2C273%22%20href%3D%2205_Reservas%22%20alt%3D%2205_Reservas%22%20id%3D%2214%22/%3E</map>
+        <text>Reservas</text>
+      </controlProperties>
+    </control>
+    <control controlID="15" controlTypeID="com.balsamiq.mockups::Button" x="10" y="283" w="180" h="46" measuredW="107" measuredH="27" zOrder="15" locked="false" isInGroup="-1">
+      <controlProperties>
+        <href>07_Monitores.bmml</href>
+        <icon>UsersIcon%7Csmall</icon>
+        <map>%3Carea%20shape%3D%22rect%22%20coords%3D%2210%2C283%2C190%2C329%22%20href%3D%2207_Monitores%22%20alt%3D%2207_Monitores%22%20id%3D%2215%22/%3E</map>
+        <text>Monitores</text>
+      </controlProperties>
+    </control>
+    <control controlID="16" controlTypeID="com.balsamiq.mockups::Button" x="10" y="339" w="180" h="46" measuredW="116" measuredH="27" zOrder="16" locked="false" isInGroup="-1">
+      <controlProperties>
+        <href>08_Actividades.bmml</href>
+        <icon>FlagIcon%7Csmall</icon>
+        <map>%3Carea%20shape%3D%22rect%22%20coords%3D%2210%2C339%2C190%2C385%22%20href%3D%2208_Actividades%22%20alt%3D%2208_Actividades%22%20id%3D%2216%22/%3E</map>
+        <text>Actividades</text>
+      </controlProperties>
+    </control>
+    <control controlID="17" controlTypeID="com.balsamiq.mockups::Label" x="14" y="700" w="-1" h="-1" measuredW="111" measuredH="19" zOrder="17" locked="false" isInGroup="-1">
+      <controlProperties>
+        <size>11</size>
+        <text>Atajos%3A%20Ctrl+1%20%u2026%20Ctrl+5</text>
+      </controlProperties>
+    </control>
+    <control controlID="18" controlTypeID="com.balsamiq.mockups::Label" x="14" y="718" w="-1" h="-1" measuredW="115" measuredH="19" zOrder="18" locked="false" isInGroup="-1">
+      <controlProperties>
+        <size>11</size>
+        <text>F1%3A%20ayuda%20de%20la%20pantalla</text>
+      </controlProperties>
+    </control>
+    <control controlID="19" controlTypeID="com.balsamiq.mockups::BreadCrumbs" x="215" y="108" w="600" h="24" measuredW="275" measuredH="24" zOrder="19" locked="false" isInGroup="-1">
+      <controlProperties>
+        <hrefs>02_Inicio.bmml%2C03_Alojamientos_Plano.bmml%2C04_Alojamientos_Listado.bmml%2C</hrefs>
+        <map>%3Carea%20shape%3D%22rect%22%20coords%3D%22215%2C113.5%2C250%2C126.5%22%20href%3D%2202_Inicio%22%20alt%3D%2202_Inicio%22%20id%3D%2219%22/%3E%3Carea%20shape%3D%22rect%22%20coords%3D%22262%2C113.5%2C342%2C126.5%22%20href%3D%2203_Alojamientos_Plano%22%20alt%3D%2203_Alojamientos_Plano%22%20id%3D%2219%22/%3E%3Carea%20shape%3D%22rect%22%20coords%3D%22354%2C113.5%2C401%2C126.5%22%20href%3D%2204_Alojamientos_Listado%22%20alt%3D%2204_Alojamientos_Listado%22%20id%3D%2219%22/%3E</map>
+        <text>Inicio%2C%20Alojamientos%2C%20Listado%2C%20Bungalow%20B2</text>
+      </controlProperties>
+    </control>
+    <control controlID="20" controlTypeID="com.balsamiq.mockups::Canvas" x="0" y="775" w="1280" h="25" measuredW="100" measuredH="70" zOrder="20" locked="false" isInGroup="-1">
+      <controlProperties>
+        <color>15658734</color>
+      </controlProperties>
+    </control>
+    <control controlID="21" controlTypeID="com.balsamiq.mockups::Label" x="10" y="778" w="-1" h="-1" measuredW="151" measuredH="20" zOrder="21" locked="false" isInGroup="-1">
+      <controlProperties>
+        <size>12</size>
+        <text>Bungalow%20B2%20seleccionado</text>
+      </controlProperties>
+    </control>
+    <control controlID="22" controlTypeID="com.balsamiq.mockups::Label" x="1060" y="778" w="-1" h="-1" measuredW="147" measuredH="20" zOrder="22" locked="false" isInGroup="-1">
+      <controlProperties>
+        <size>12</size>
+        <text>Martes%2C%2020/10/2026%20%B7%2010%3A15</text>
+      </controlProperties>
+    </control>
+    <control controlID="23" controlTypeID="com.balsamiq.mockups::TabBar" x="215" y="138" w="1050" h="632" measuredW="369" measuredH="100" zOrder="23" locked="false" isInGroup="-1">
+      <controlProperties>
+        <hrefs>03_Alojamientos_Plano.bmml%2C%2C</hrefs>
+        <map>%3Carea%20shape%3D%22rect%22%20coords%3D%22235%2C138%2C355%2C165%22%20href%3D%2203_Alojamientos_Plano%22%20alt%3D%2203_Alojamientos_Plano%22%20id%3D%2223%22/%3E</map>
+        <selectedIndex>1</selectedIndex>
+        <text>Plano%20del%20camping%2C%20Listado%2C%20Tarifas%20por%20temporada</text>
+      </controlProperties>
+    </control>
+    <control controlID="24" controlTypeID="com.balsamiq.mockups::ButtonBar" x="230" y="180" w="240" h="30" measuredW="164" measuredH="27" zOrder="24" locked="false" isInGroup="-1">
+      <controlProperties>
+        <selectedIndex>1</selectedIndex>
+        <text>Parcelas%2C%20Bungalows</text>
+      </controlProperties>
+    </control>
+    <control controlID="25" controlTypeID="com.balsamiq.mockups::SearchBox" x="480" y="180" w="180" h="28" measuredW="120" measuredH="25" zOrder="25" locked="false" isInGroup="-1">
+      <controlProperties>
+        <text>Buscar%u2026</text>
+      </controlProperties>
+    </control>
+    <control controlID="26" controlTypeID="com.balsamiq.mockups::ComboBox" x="670" y="180" w="140" h="28" measuredW="132" measuredH="24" zOrder="26" locked="false" isInGroup="-1">
+      <controlProperties>
+        <text>Capacidad%3A%20todas</text>
+      </controlProperties>
+    </control>
+    <control controlID="27" controlTypeID="com.balsamiq.mockups::DataGrid" x="230" y="220" w="580" h="420" measuredW="326" measuredH="213" zOrder="27" locked="false" isInGroup="-1">
+      <controlProperties>
+        <rowHeight>32</rowHeight>
+        <selectedIndex>1</selectedIndex>
+        <text>C%F3digo%20%5E%2C%20Tipo%2C%20Cap.%2C%20m%B2%2C%20%u20AC/noche%2C%20Estado%0AB1%2C%20Pareja%2C%202%2C%2025%2C%2070%20%u20AC%2C%20Ocupado%0AB2%2C%20Familiar%2C%205%2C%2035%2C%2095%20%u20AC%2C%20Libre%0AB3%2C%20Familiar%2C%205%2C%2035%2C%2095%20%u20AC%2C%20Limpieza%0AB4%2C%20Deluxe%2C%204%2C%2040%2C%20120%20%u20AC%2C%20Ocupado%0AB5%2C%20Grupo%2C%206%2C%2048%2C%20130%20%u20AC%2C%20Ocupado%0AB6%2C%20Adaptado%2C%204%2C%2038%2C%20100%20%u20AC%2C%20Libre</text>
+      </controlProperties>
+    </control>
+    <control controlID="28" controlTypeID="com.balsamiq.mockups::Button" x="230" y="650" w="120" h="30" measuredW="87" measuredH="27" zOrder="28" locked="false" isInGroup="-1">
+      <controlProperties>
+        <href>04_Alojamientos_Listado.bmml</href>
+        <icon>PlusIcon%7Csmall</icon>
+        <map>%3Carea%20shape%3D%22rect%22%20coords%3D%22230%2C650%2C350%2C680%22%20href%3D%2204_Alojamientos_Listado%22%20alt%3D%2204_Alojamientos_Listado%22%20id%3D%2228%22/%3E</map>
+        <text>A%F1adir</text>
+      </controlProperties>
+    </control>
+    <control controlID="29" controlTypeID="com.balsamiq.mockups::Button" x="360" y="650" w="120" h="30" measuredW="84" measuredH="27" zOrder="29" locked="false" isInGroup="-1">
+      <controlProperties>
+        <href>04_Alojamientos_Listado.bmml</href>
+        <icon>PencilIcon%7Csmall</icon>
+        <map>%3Carea%20shape%3D%22rect%22%20coords%3D%22360%2C650%2C480%2C680%22%20href%3D%2204_Alojamientos_Listado%22%20alt%3D%2204_Alojamientos_Listado%22%20id%3D%2229%22/%3E</map>
+        <text>Editar</text>
+      </controlProperties>
+    </control>
+    <control controlID="30" controlTypeID="com.balsamiq.mockups::Button" x="490" y="650" w="120" h="30" measuredW="97" measuredH="27" zOrder="30" locked="false" isInGroup="-1">
+      <controlProperties>
+        <href>09_Dialogos.bmml</href>
+        <icon>TrashIcon%7Csmall</icon>
+        <map>%3Carea%20shape%3D%22rect%22%20coords%3D%22490%2C650%2C610%2C680%22%20href%3D%2209_Dialogos%22%20alt%3D%2209_Dialogos%22%20id%3D%2230%22/%3E</map>
+        <text>Eliminar</text>
+      </controlProperties>
+    </control>
+    <control controlID="31" controlTypeID="com.balsamiq.mockups::Label" x="230" y="690" w="-1" h="-1" measuredW="256" measuredH="20" zOrder="31" locked="false" isInGroup="-1">
+      <controlProperties>
+        <size>12</size>
+        <text>6%20bungalows%20%B7%20doble%20clic%20en%20una%20fila%20para%20editar</text>
+      </controlProperties>
+    </control>
+    <control controlID="32" controlTypeID="com.balsamiq.mockups::Canvas" x="825" y="180" w="430" h="580" measuredW="100" measuredH="70" zOrder="32" locked="false" isInGroup="-1">
+      <controlProperties>
+        <color>16777215</color>
+      </controlProperties>
+    </control>
+    <control controlID="33" controlTypeID="com.balsamiq.mockups::Label" x="837" y="188" w="-1" h="-1" measuredW="200" measuredH="25" zOrder="33" locked="false" isInGroup="-1">
+      <controlProperties>
+        <bold>true</bold>
+        <size>18</size>
+        <text>Bungalow%20B2%20%B7%20Familiar</text>
+      </controlProperties>
+    </control>
+    <control controlID="34" controlTypeID="com.balsamiq.mockups::Image" x="837" y="220" w="230" h="150" measuredW="77" measuredH="79" zOrder="34" locked="false" isInGroup="-1"/>
+    <control controlID="35" controlTypeID="com.balsamiq.mockups::Button" x="837" y="335" w="30" h="30" measuredW="46" measuredH="27" zOrder="35" locked="false" isInGroup="-1">
+      <controlProperties>
+        <href>04_Alojamientos_Listado.bmml</href>
+        <icon>LeftArrowIcon%7Csmall</icon>
+        <map>%3Carea%20shape%3D%22rect%22%20coords%3D%22837%2C335%2C867%2C365%22%20href%3D%2204_Alojamientos_Listado%22%20alt%3D%2204_Alojamientos_Listado%22%20id%3D%2235%22/%3E</map>
+        <text/>
+      </controlProperties>
+    </control>
+    <control controlID="36" controlTypeID="com.balsamiq.mockups::Button" x="1037" y="335" w="30" h="30" measuredW="46" measuredH="27" zOrder="36" locked="false" isInGroup="-1">
+      <controlProperties>
+        <href>04_Alojamientos_Listado.bmml</href>
+        <icon>RightArrowIcon%7Csmall</icon>
+        <map>%3Carea%20shape%3D%22rect%22%20coords%3D%221037%2C335%2C1067%2C365%22%20href%3D%2204_Alojamientos_Listado%22%20alt%3D%2204_Alojamientos_Listado%22%20id%3D%2236%22/%3E</map>
+        <text/>
+      </controlProperties>
+    </control>
+    <control controlID="37" controlTypeID="com.balsamiq.mockups::Image" x="837" y="378" w="52" h="38" measuredW="77" measuredH="79" zOrder="37" locked="false" isInGroup="-1"/>
+    <control controlID="38" controlTypeID="com.balsamiq.mockups::Image" x="895" y="378" w="52" h="38" measuredW="77" measuredH="79" zOrder="38" locked="false" isInGroup="-1"/>
+    <control controlID="39" controlTypeID="com.balsamiq.mockups::Image" x="953" y="378" w="52" h="38" measuredW="77" measuredH="79" zOrder="39" locked="false" isInGroup="-1"/>
+    <control controlID="40" controlTypeID="com.balsamiq.mockups::Image" x="1011" y="378" w="52" h="38" measuredW="77" measuredH="79" zOrder="40" locked="false" isInGroup="-1"/>
+    <control controlID="41" controlTypeID="com.balsamiq.mockups::Label" x="1080" y="220" w="-1" h="-1" measuredW="52" measuredH="21" zOrder="41" locked="false" isInGroup="-1">
+      <controlProperties>
+        <bold>true</bold>
+        <text>Tama%F1o</text>
+      </controlProperties>
+    </control>
+    <control controlID="42" controlTypeID="com.balsamiq.mockups::Label" x="1080" y="240" w="-1" h="-1" measuredW="34" measuredH="21" zOrder="42" locked="false" isInGroup="-1">
+      <controlProperties>
+        <text>35%20m%B2</text>
+      </controlProperties>
+    </control>
+    <control controlID="43" controlTypeID="com.balsamiq.mockups::Label" x="1080" y="266" w="-1" h="-1" measuredW="104" measuredH="21" zOrder="43" locked="false" isInGroup="-1">
+      <controlProperties>
+        <bold>true</bold>
+        <text>Capacidad%20m%E1x.</text>
+      </controlProperties>
+    </control>
+    <control controlID="44" controlTypeID="com.balsamiq.mockups::Label" x="1080" y="286" w="-1" h="-1" measuredW="65" measuredH="21" zOrder="44" locked="false" isInGroup="-1">
+      <controlProperties>
+        <text>5%20personas</text>
+      </controlProperties>
+    </control>
+    <control controlID="45" controlTypeID="com.balsamiq.mockups::Label" x="1080" y="312" w="-1" h="-1" measuredW="84" measuredH="21" zOrder="45" locked="false" isInGroup="-1">
+      <controlProperties>
+        <bold>true</bold>
+        <text>Precio/noche</text>
+      </controlProperties>
+    </control>
+    <control controlID="46" controlTypeID="com.balsamiq.mockups::Label" x="1080" y="332" w="-1" h="-1" measuredW="74" measuredH="21" zOrder="46" locked="false" isInGroup="-1">
+      <controlProperties>
+        <text>95%20%u20AC%20%28t.%20baja%29</text>
+      </controlProperties>
+    </control>
+    <control controlID="47" controlTypeID="com.balsamiq.mockups::Label" x="1080" y="358" w="-1" h="-1" measuredW="105" measuredH="21" zOrder="47" locked="false" isInGroup="-1">
+      <controlProperties>
+        <bold>true</bold>
+        <text>Estancia%20m%EDnima</text>
+      </controlProperties>
+    </control>
+    <control controlID="48" controlTypeID="com.balsamiq.mockups::Label" x="1080" y="378" w="-1" h="-1" measuredW="54" measuredH="21" zOrder="48" locked="false" isInGroup="-1">
+      <controlProperties>
+        <text>2%20noches</text>
+      </controlProperties>
+    </control>
+    <control controlID="49" controlTypeID="com.balsamiq.mockups::Label" x="837" y="425" w="-1" h="-1" measuredW="88" measuredH="21" zOrder="49" locked="false" isInGroup="-1">
+      <controlProperties>
+        <bold>true</bold>
+        <text>Equipamiento</text>
+      </controlProperties>
+    </control>
+    <control controlID="50" controlTypeID="com.balsamiq.mockups::CheckBox" x="837" y="447" w="200" h="22" measuredW="123" measuredH="22" zOrder="50" locked="false" isInGroup="-1">
+      <controlProperties>
+        <state>selected</state>
+        <text>Menaje%20de%20cocina</text>
+      </controlProperties>
+    </control>
+    <control controlID="51" controlTypeID="com.balsamiq.mockups::CheckBox" x="1042" y="447" w="200" h="22" measuredW="88" measuredH="22" zOrder="51" locked="false" isInGroup="-1">
+      <controlProperties>
+        <state>selected</state>
+        <text>Microondas</text>
+      </controlProperties>
+    </control>
+    <control controlID="52" controlTypeID="com.balsamiq.mockups::CheckBox" x="837" y="470" w="200" h="22" measuredW="158" measuredH="22" zOrder="52" locked="false" isInGroup="-1">
+      <controlProperties>
+        <state>selected</state>
+        <text>Ropa%20de%20cama%20y%20toallas</text>
+      </controlProperties>
+    </control>
+    <control controlID="53" controlTypeID="com.balsamiq.mockups::CheckBox" x="1042" y="470" w="200" h="22" measuredW="52" measuredH="22" zOrder="53" locked="false" isInGroup="-1">
+      <controlProperties>
+        <state>selected</state>
+        <text>Wi-Fi</text>
+      </controlProperties>
+    </control>
+    <control controlID="54" controlTypeID="com.balsamiq.mockups::CheckBox" x="837" y="493" w="200" h="22" measuredW="131" measuredH="22" zOrder="54" locked="false" isInGroup="-1">
+      <controlProperties>
+        <state>up</state>
+        <text>Aire%20acondicionado</text>
+      </controlProperties>
+    </control>
+    <control controlID="55" controlTypeID="com.balsamiq.mockups::CheckBox" x="1042" y="493" w="200" h="22" measuredW="113" measuredH="22" zOrder="55" locked="false" isInGroup="-1">
+      <controlProperties>
+        <state>selected</state>
+        <text>Cuna%20disponible</text>
+      </controlProperties>
+    </control>
+    <control controlID="56" controlTypeID="com.balsamiq.mockups::Label" x="837" y="522" w="-1" h="-1" measuredW="74" measuredH="21" zOrder="56" locked="false" isInGroup="-1">
+      <controlProperties>
+        <bold>true</bold>
+        <text>Descripci%F3n</text>
+      </controlProperties>
+    </control>
+    <control controlID="57" controlTypeID="com.balsamiq.mockups::TextArea" x="837" y="542" w="405" h="52" measuredW="200" measuredH="140" zOrder="57" locked="false" isInGroup="-1">
+      <controlProperties>
+        <text>Bungalow%20de%20madera%20con%20dos%20dormitorios%20y%20porche%2C%20a%2050%20m%20de%20la%20piscina.%20Ideal%20para%20familias.</text>
+      </controlProperties>
+    </control>
+    <control controlID="58" controlTypeID="com.balsamiq.mockups::Label" x="837" y="600" w="-1" h="-1" measuredW="141" measuredH="21" zOrder="58" locked="false" isInGroup="-1">
+      <controlProperties>
+        <bold>true</bold>
+        <text>Tarifas%20por%20temporada</text>
+      </controlProperties>
+    </control>
+    <control controlID="59" controlTypeID="com.balsamiq.mockups::DataGrid" x="837" y="620" w="405" h="92" measuredW="224" measuredH="87" zOrder="59" locked="false" isInGroup="-1">
+      <controlProperties>
+        <rowHeight>22</rowHeight>
+        <text>Temporada%2C%20Fechas%2C%20%u20AC/noche%0ABaja%2C%20oct%u2013mar%2C%2095%20%u20AC%0AMedia%2C%20abr%u2013jun%20%B7%20sep%2C%20110%20%u20AC%0AAlta%2C%20jul%u2013ago%2C%20140%20%u20AC</text>
+      </controlProperties>
+    </control>
+    <control controlID="60" controlTypeID="com.balsamiq.mockups::Button" x="837" y="722" w="160" h="30" measuredW="149" measuredH="27" zOrder="60" locked="false" isInGroup="-1">
+      <controlProperties>
+        <href>09_Dialogos.bmml</href>
+        <icon>SaveIcon%7Csmall</icon>
+        <map>%3Carea%20shape%3D%22rect%22%20coords%3D%22837%2C722%2C997%2C752%22%20href%3D%2209_Dialogos%22%20alt%3D%2209_Dialogos%22%20id%3D%2260%22/%3E</map>
+        <state>disabled</state>
+        <text>Guardar%20cambios</text>
+      </controlProperties>
+    </control>
+    <control controlID="61" controlTypeID="com.balsamiq.mockups::Button" x="1007" y="722" w="235" h="30" measuredW="202" measuredH="27" zOrder="61" locked="false" isInGroup="-1">
+      <controlProperties>
+        <bold>true</bold>
+        <color>40463</color>
+        <href>06_Nueva_Reserva.bmml</href>
+        <icon>PlusIcon%7Csmall</icon>
+        <map>%3Carea%20shape%3D%22rect%22%20coords%3D%221007%2C722%2C1242%2C752%22%20href%3D%2206_Nueva_Reserva%22%20alt%3D%2206_Nueva_Reserva%22%20id%3D%2261%22/%3E</map>
+        <text>Reservar%20este%20bungalow</text>
+      </controlProperties>
+    </control>
+    <control controlID="62" controlTypeID="com.balsamiq.mockups::CallOut" x="575" y="140" w="30" h="30" measuredW="37" measuredH="39" zOrder="62" locked="false" isInGroup="-1">
+      <controlProperties>
+        <color>16774557</color>
+        <text>1</text>
+      </controlProperties>
+    </control>
+    <control controlID="63" controlTypeID="com.balsamiq.mockups::CallOut" x="795" y="220" w="30" h="30" measuredW="34" measuredH="39" zOrder="63" locked="false" isInGroup="-1">
+      <controlProperties>
+        <color>16774557</color>
+        <text>2</text>
+      </controlProperties>
+    </control>
+    <control controlID="64" controlTypeID="com.balsamiq.mockups::CallOut" x="205" y="650" w="30" h="30" measuredW="36" measuredH="39" zOrder="64" locked="false" isInGroup="-1">
+      <controlProperties>
+        <color>16774557</color>
+        <text>3</text>
+      </controlProperties>
+    </control>
+    <control controlID="65" controlTypeID="com.balsamiq.mockups::CallOut" x="1235" y="220" w="30" h="30" measuredW="41" measuredH="39" zOrder="65" locked="false" isInGroup="-1">
+      <controlProperties>
+        <color>16774557</color>
+        <text>4</text>
+      </controlProperties>
+    </control>
+    <control controlID="66" controlTypeID="com.balsamiq.mockups::CallOut" x="1235" y="450" w="30" h="30" measuredW="36" measuredH="43" zOrder="66" locked="false" isInGroup="-1">
+      <controlProperties>
+        <color>16774557</color>
+        <text>5</text>
+      </controlProperties>
+    </control>
+    <control controlID="67" controlTypeID="com.balsamiq.mockups::CallOut" x="795" y="722" w="30" h="30" measuredW="38" measuredH="40" zOrder="67" locked="false" isInGroup="-1">
+      <controlProperties>
+        <color>16774557</color>
+        <text>6</text>
+      </controlProperties>
+    </control>
+    <control controlID="68" controlTypeID="com.balsamiq.mockups::StickyNote" x="1300" y="10" w="360" h="780" measuredW="109" measuredH="123" zOrder="68" locked="false" isInGroup="-1">
+      <controlProperties>
+        <text>*04%20%B7%20Alojamientos%3A%20listado%20y%20ficha*%0A%0A1.%20Pesta%F1as%20Plano%20/%20Listado%20/%20Tarifas%20y%20selector%20Parcelas%20%7C%20Bungalows%3A%20misma%20informaci%F3n%20con%20distintas%20vistas%20%28flexibilidad%29%2C%20sin%20abrir%20ventanas%20nuevas.%0A%0A2.%20Tabla%20ordenable%20%28%5E%29%20con%20la%20fila%20seleccionada%20resaltada%20y%20su%20ficha%20al%20lado%20%28maestro-detalle%29.%0A%0A3.%20Barra%20de%20acciones%20A%F1adir%20/%20Editar%20/%20Eliminar%20con%20icono%20+%20texto%20y%20en%20el%20mismo%20orden%20y%20posici%F3n%20en%20todas%20las%20secciones%20%28consistencia%29.%20Eliminar%20pide%20confirmaci%F3n.%0A%0A4.%20Galer%EDa%20de%20fotos%20con%20miniaturas%3A%20reconocer%20en%20vez%20de%20recordar%20%28thumbnails%29.%0A%0A5.%20Equipamiento%20con%20casillas%20en%20dos%20columnas%20alineadas%20%28similitud%20y%20proximidad%29%3B%20datos%20clave%20en%20jerarqu%EDa%20visual%20etiqueta/valor.%0A%0A6.%20%22Guardar%20cambios%22%20desactivado%20hasta%20que%20se%20modifica%20algo%3A%20el%20estado%20del%20bot%F3n%20da%20feedback%20y%20previene%20errores.</text>
+      </controlProperties>
+    </control>
+  </controls>
+</mockup>
